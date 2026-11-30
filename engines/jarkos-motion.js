@@ -1,4 +1,4 @@
-/* JARKOS Motion Engine v1.0.0 - Interactive Physics & 7 Visual Modes */
+/* JARKOS Motion Engine v2.0.0 - High-Contrast Neon & Spatial Physics */
 (function () {
   const THEMES = ['waves', 'hud', 'glass', 'core3d', 'neural', 'nebula', 'holo'];
   let mode = localStorage.getItem('jk_mode') || 'waves';
@@ -21,6 +21,8 @@
   window.addEventListener('resize', resize);
   resize();
 
+  document.querySelectorAll('.stat-card, .service-card, .project-card, .pkg-card, .card').forEach(el => el.classList.add('jk-card'));
+
   window.addEventListener('mousemove', (e) => {
     mx = e.clientX / (w || 1);
     my = e.clientY / (h || 1);
@@ -28,15 +30,13 @@
     if (card) {
       const r = card.getBoundingClientRect();
       const x = e.clientX - r.left, y = e.clientY - r.top;
-      card.style.setProperty('--mx', `${x}px`);
-      card.style.setProperty('--my', `${y}px`);
-      const rx = ((y / r.height) - 0.5) * -7;
-      const ry = ((x / r.width) - 0.5) * 7;
-      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      card.style.setProperty('--mx', x + 'px');
+      card.style.setProperty('--my', y + 'px');
+      const rx = ((y / r.height) - 0.5) * -6;
+      const ry = ((x / r.width) - 0.5) * 6;
+      card.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-4px)';
     }
-    document.querySelectorAll('.jk-card').forEach(c => {
-      if (c !== card) c.style.transform = '';
-    });
+    document.querySelectorAll('.jk-card').forEach(c => { if (c !== card) c.style.transform = ''; });
   });
 
   function applyTheme(name) {
@@ -62,125 +62,114 @@
   };
   window.JarkosMotion.setMode(mode);
 
-  document.querySelectorAll('.stat-card, .service-card, .project-card, .pkg-card, .card').forEach(el => el.classList.add('jk-card'));
-
+  function drawTopGlow(color1, color2) {
+    const g = ctx.createRadialGradient(w * 0.5, 0, 10, w * 0.5, h * 0.15, w * 0.65);
+    g.addColorStop(0, color1);
+    g.addColorStop(0.5, color2);
+    g.addColorStop(1, 'transparent');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, w, h);
+  }
 
   function drawWaves() {
-    // هالة ضوئية علوية تتبع الماوس
-    const gx = w * (0.3 + mx * 0.4), gy = h * (0.1 + my * 0.2);
-    const glow = ctx.createRadialGradient(gx, gy, 10, gx, gy, w * 0.55);
-    glow.addColorStop(0, 'rgba(245, 190, 80, 0.45)');
-    glow.addColorStop(0.5, 'rgba(56, 189, 248, 0.06)');
-    glow.addColorStop(1, 'transparent');
-    ctx.fillStyle = glow;
-    ctx.fillRect(0, 0, w, h);
-
-    // 18 موجة حريرية متداخلة مع عمق
-    for (let i = 0; i < 18; i++) {
+    drawTopGlow('rgba(245, 190, 80, 0.35)', 'rgba(232, 184, 92, 0.08)');
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = 'rgba(245, 190, 80, 0.6)';
+    for (let i = 0; i < 16; i++) {
       ctx.beginPath();
-      const isCyan = i % 4 === 0;
-      ctx.strokeStyle = isCyan ? 'rgba(56, 189, 248, 0.45)' : `rgba(232, 184, 92, ${0.14 + (i % 5) * 0.05})`;
-      ctx.lineWidth = i % 3 === 0 ? 1.8 : 1.1;
-      for (let x = 0; x <= w; x += 16) {
-        const wave1 = Math.sin(x * 0.0035 + t + i * 0.32 + mx * 2.5) * 65;
-        const wave2 = Math.cos(x * 0.0018 - t * 0.8 + i * 0.2) * 35;
-        const y = h * (0.42 + my * 0.22) + wave1 + wave2 + (i - 9) * 15;
+      ctx.strokeStyle = i % 4 === 0 ? 'rgba(56, 189, 248, 0.45)' : 'rgba(245, 195, 90, 0.38)';
+      ctx.lineWidth = i % 3 === 0 ? 2 : 1.2;
+      for (let x = 0; x <= w; x += 18) {
+        const y = h * (0.38 + my * 0.2) + Math.sin(x * 0.0035 + t + i * 0.32 + mx * 2) * 65 + (i - 8) * 16;
         x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
       ctx.stroke();
     }
-
-    // جزيئات ضوئية ذهبية عائمة
-    for (let p = 0; p < 28; p++) {
-      const px = ((p * 97 + t * 22 + mx * 80) % w + w) % w;
-      const py = ((p * 61 + Math.sin(t + p) * 35 + my * 50) % h + h) % h;
-      ctx.fillStyle = 'rgba(245, 202, 115, 0.55)';
-      ctx.beginPath();
-      ctx.arc(px, py, (p % 2) + 1.2, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.shadowBlur = 0;
   }
 
   function drawHud() {
-    // شبكة تكتيكية مع نقاط تقاطع
-    ctx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
-    ctx.lineWidth = 1;
-    const step = 80;
-    for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-
-    // رادار مسح مركزي دوّار
-    const cx = w * (0.5 + (mx - 0.5) * 0.15), cy = h * (0.45 + (my - 0.5) * 0.15);
-    const maxR = Math.min(w, h) * 0.36;
-    for (let r = 80; r <= maxR; r += 85) {
-      ctx.strokeStyle = 'rgba(245, 158, 11, 0.18)';
-      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    drawTopGlow('rgba(245, 158, 11, 0.35)', 'rgba(217, 119, 6, 0.08)');
+    ctx.shadowBlur = 10;
+    ctx.shadowColor = '#f59e0b';
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
+    ctx.lineWidth = 1.5;
+    // دوائر إلكترونية جانبية (PCB Circuit Traces) مثل مفهوم 1
+    for (let side of) {
+      for (let i = 0; i < 9; i++) {
+        const startX = side === 0 ? 0 : w;
+        const dir = side === 0 ? 1 : -1;
+        const y0 = 90 + i * 75;
+        const len1 = 70 + (i % 4) * 35;
+        ctx.beginPath();
+        ctx.moveTo(startX, y0);
+        ctx.lineTo(startX + dir * len1, y0);
+        ctx.lineTo(startX + dir * (len1 + 35), y0 + (i % 2 === 0 ? 30 : -30));
+        ctx.lineTo(startX + dir * (len1 + 95), y0 + (i % 2 === 0 ? 30 : -30));
+        ctx.stroke();
+        ctx.fillStyle = '#fbbf24';
+        ctx.beginPath();
+        ctx.arc(startX + dir * (len1 + 95), y0 + (i % 2 === 0 ? 30 : -30), 3.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
-    ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.lineTo(cx + Math.cos(t * 1.4) * maxR, cy + Math.sin(t * 1.4) * maxR);
-    ctx.stroke();
-
-    // شعاع مسح أفقي (Scanline)
-    const scanY = (t * 85) % h;
-    const grad = ctx.createLinearGradient(0, scanY - 30, 0, scanY + 5);
-    grad.addColorStop(0, 'transparent');
-    grad.addColorStop(1, 'rgba(245, 158, 11, 0.22)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, scanY - 30, w, 35);
-
-    // نبضات بيانات صاعدة
-    for (let i = 0; i < 16; i++) {
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.5)';
-      ctx.fillRect((i * 137) % w, (t * 60 + i * 85) % h, 3, 14);
-    }
+    // رادار مسح مركزي
+    const cx = w * 0.5, cy = h * 0.35, maxR = Math.min(w, h) * 0.32;
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.25)';
+    ctx.beginPath(); ctx.arc(cx, cy, maxR, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(t * 1.5) * maxR, cy + Math.sin(t * 1.5) * maxR); ctx.stroke();
+    ctx.shadowBlur = 0;
   }
 
   function drawGlass() {
-    // كرات شفق سائل كبيرة متداخلة (Aurora Orbs)
-    const orbs = [
-      { x: 0.25 + Math.sin(t * 0.5) * 0.15 + (mx - 0.5) * 0.1, y: 0.3 + Math.cos(t * 0.4) * 0.12, r: 0.38, c1: 'rgba(56, 189, 248, 0.26)', c2: 'rgba(14, 165, 233, 0.05)' },
-      { x: 0.75 + Math.cos(t * 0.45) * 0.15 - (mx - 0.5) * 0.1, y: 0.55 + Math.sin(t * 0.35) * 0.15, r: 0.42, c1: 'rgba(245, 190, 80, 0.45)', c2: 'rgba(245, 158, 11, 0.04)' },
-      { x: 0.5 + Math.sin(t * 0.3) * 0.2, y: 0.2 + Math.cos(t * 0.5) * 0.1, r: 0.32, c1: 'rgba(125, 211, 252, 0.18)', c2: 'transparent' }
-    ];
-    orbs.forEach(o => {
-      const gx = o.x * w, gy = o.y * h, rad = Math.max(w, h) * o.r;
-      const g = ctx.createRadialGradient(gx, gy, 10, gx, gy, rad);
-      g.addColorStop(0, o.c1);
-      g.addColorStop(0.6, o.c2);
+    drawTopGlow('rgba(245, 190, 80, 0.36)', 'rgba(56, 189, 248, 0.1)');
+    // حلقات وكرات ضوئية ذهبية ساطعة (Bokeh Rings) مثل مفهوم 2
+    for (let i = 0; i < 18; i++) {
+      const x = ((Math.sin(t * 0.35 + i * 1.7) * 0.42 + 0.5) * w);
+      const y = ((Math.cos(t * 0.28 + i * 1.3) * 0.42 + 0.5) * h);
+      const r = 16 + (i % 5) * 14;
+      const g = ctx.createRadialGradient(x, y, r * 0.2, x, y, r);
+      g.addColorStop(0, 'rgba(253, 224, 71, 0.35)');
+      g.addColorStop(0.7, 'rgba(245, 158, 11, 0.22)');
       g.addColorStop(1, 'transparent');
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(gx, gy, rad, 0, Math.PI * 2); ctx.fill();
-    });
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(253, 224, 71, 0.38)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+    }
   }
 
   function drawCore3D() {
-    // شبكة منظور ثلاثية الأبعاد
-    ctx.strokeStyle = 'rgba(234, 179, 8, 0.11)';
+    drawTopGlow('rgba(234, 179, 8, 0.28)', 'transparent');
+    // شبكة أرضية متساوية
+    ctx.strokeStyle = 'rgba(234, 179, 8, 0.16)';
     ctx.lineWidth = 1;
     for (let x = -h; x < w + h; x += 64) {
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - h * 0.6, h); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + h * 0.6, h); ctx.stroke();
     }
-
-    // مكعب ثلاثي الأبعاد حقيقي يدور في الفضاء
-    const cx = w * (0.5 + (mx - 0.5) * 0.12), cy = h * (0.46 + (my - 0.5) * 0.12);
-    const size = Math.min(w, h) * 0.16;
-    const ax = t * 0.8 + my * 2, ay = t * 1.1 + mx * 2;
-    const pts = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([x,y,z]) => {
-      let y1 = y * Math.cos(ax) - z * Math.sin(ax), z1 = y * Math.sin(ax) + z * Math.cos(ax);
-      let x2 = x * Math.cos(ay) + z1 * Math.sin(ay), z2 = -x * Math.sin(ay) + z1 * Math.cos(ay);
-      const scale = 3.2 / (3.2 + z2);
-      return [cx + x2 * size * scale, cy + y1 * size * scale];
-    });
-    const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
-    ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
+    // نواة هندسية متوهجة متعددة الأوجه (مثل مفهوم 3)
+    const cx = w * 0.5, cy = h * 0.48, rad = Math.min(w, h) * 0.15;
+    ctx.shadowBlur = 18;
+    ctx.shadowColor = '#fde047';
+    ctx.strokeStyle = 'rgba(253, 224, 71, 0.78)';
     ctx.lineWidth = 1.6;
-    edges.forEach(([a, b]) => {
-      ctx.beginPath(); ctx.moveTo(pts[a][0], pts[a][1]); ctx.lineTo(pts[b][0], pts[b][1]); ctx.stroke();
-    });
+    const verts = [];
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2 + t * 0.6;
+      const r = i % 2 === 0 ? rad : rad * 0.55;
+      verts.push([cx + Math.cos(ang) * r, cy + Math.sin(ang) * r * Math.cos(t * 0.4 + mx)]);
+    }
+    for (let i = 0; i < verts.length; i++) {
+      for (let j = i + 1; j < verts.length; j++) {
+        if ((j - i) <= 3 || (verts.length - (j - i)) <= 2) {
+          ctx.beginPath(); ctx.moveTo(verts[i][0], verts[i][1]); ctx.lineTo(verts[j][0], verts[j][1]); ctx.stroke();
+        }
+      }
+    }
+    ctx.shadowBlur = 0;
   }
 
   const nodes = Array.from({ length: 42 }, (_, i) => ({
@@ -189,22 +178,23 @@
   }));
 
   function drawNeural() {
+    drawTopGlow('rgba(56, 189, 248, 0.28)', 'transparent');
     const mpx = mx * w, mpy = my * h;
     nodes.forEach((n, i) => {
       n.x = (n.x + n.vx + 1) % 1; n.y = (n.y + n.vy + 1) % 1;
       const px = n.x * w, py = n.y * h;
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.7)';
-      ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#7dd3fc';
+      ctx.beginPath(); ctx.arc(px, py, 2.8, 0, Math.PI * 2); ctx.fill();
       const md = Math.hypot(px - mpx, py - mpy);
-      if (md < 170) {
-        ctx.strokeStyle = `rgba(186, 230, 253, ${(1 - md / 170) * 0.55})`;
+      if (md < 180) {
+        ctx.strokeStyle = 'rgba(186, 230, 253, ' + ((1 - md / 180) * 0.7) + ')';
         ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(mpx, mpy); ctx.stroke();
       }
       for (let j = i + 1; j < nodes.length; j++) {
         const qx = nodes[j].x * w, qy = nodes[j].y * h;
         const d = Math.hypot(px - qx, py - qy);
-        if (d < 140) {
-          ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 140) * 0.28})`;
+        if (d < 145) {
+          ctx.strokeStyle = 'rgba(56, 189, 248, ' + ((1 - d / 145) * 0.38) + ')';
           ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke();
         }
       }
@@ -212,35 +202,33 @@
   }
 
   function drawNebula() {
-    const ng = ctx.createRadialGradient(w * 0.5, h * 0.35, 20, w * 0.5, h * 0.35, w * 0.55);
-    ng.addColorStop(0, 'rgba(232, 121, 249, 0.48)');
-    ng.addColorStop(0.5, 'rgba(139, 92, 246, 0.08)');
-    ng.addColorStop(1, 'transparent');
-    ctx.fillStyle = ng; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 65; i++) {
+    drawTopGlow('rgba(232, 121, 249, 0.34)', 'rgba(139, 92, 246, 0.12)');
+    for (let i = 0; i < 70; i++) {
       const layer = (i % 3) + 1;
-      const px = ((i * 73 + t * (8 * layer) + mx * 40 * layer) % w + w) % w;
-      const py = ((i * 41 + my * 25 * layer) % h + h) % h;
-      ctx.fillStyle = i % 4 === 0 ? 'rgba(232, 121, 249, 0.75)' : 'rgba(248, 250, 252, 0.5)';
-      ctx.beginPath(); ctx.arc(px, py, layer * 0.9, 0, Math.PI * 2); ctx.fill();
+      const px = ((i * 73 + t * (9 * layer) + mx * 45 * layer) % w + w) % w;
+      const py = ((i * 41 + my * 30 * layer) % h + h) % h;
+      ctx.fillStyle = i % 3 === 0 ? '#f0abfc' : '#ffffff';
+      ctx.beginPath(); ctx.arc(px, py, layer * 1.1, 0, Math.PI * 2); ctx.fill();
     }
   }
 
   function drawHolo() {
-    ctx.font = 'bold 14px monospace';
+    drawTopGlow('rgba(16, 185, 129, 0.28)', 'transparent');
+    ctx.font = 'bold 15px monospace';
     const cols = Math.floor(w / 24);
     for (let i = 0; i < cols; i++) {
-      const headY = (t * (85 + (i % 5) * 18) + i * 67) % (h + 160);
-      for (let k = 0; k < 7; k++) {
-        const alpha = (1 - k / 7) * 0.65;
-        ctx.fillStyle = k === 0 ? `rgba(167, 243, 208, ${alpha})` : `rgba(16, 185, 129, ${alpha})`;
+      const headY = (t * (90 + (i % 5) * 20) + i * 67) % (h + 160);
+      for (let k = 0; k < 8; k++) {
+        const alpha = (1 - k / 8) * 0.85;
+        ctx.fillStyle = k === 0 ? 'rgba(209, 250, 229, ' + alpha + ')' : 'rgba(16, 185, 129, ' + alpha + ')';
         ctx.fillText((i + k) % 2 === 0 ? '1' : '0', i * 24, headY - k * 18);
       }
     }
   }
 
   function animate() {
-    ctx.clearRect(0, 0, w, h); t += 0.015;
+    ctx.clearRect(0, 0, w, h);
+    t += 0.015;
     if (activeTheme === 'waves') drawWaves();
     else if (activeTheme === 'hud') drawHud();
     else if (activeTheme === 'glass') drawGlass();
