@@ -82,7 +82,7 @@ body { background: transparent !important; position: relative; }
 
 /* احترام إعدادات تقليل الحركة في نظام التشغيل */
 @media (prefers-reduced-motion: reduce) {
-  #jk-motion-canvas { display: none !important; }
+  /* Canvas stays visible; the engine slows its animation for reduced-motion users */
   .jk-card { transform: none !important; transition: none !important; }
 }
 

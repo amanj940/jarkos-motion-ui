@@ -4,6 +4,8 @@
   let mode = localStorage.getItem('jk_mode') || 'waves';
   let activeTheme = mode === 'auto' ? 'waves' : mode;
   let autoTimer = null;
+  // Reduced-motion users still see the canvas; it just animates slowly.
+  const REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   let canvas = document.getElementById('jk-motion-canvas');
   if (!canvas) {
@@ -240,7 +242,7 @@
   }
 
   function animate() {
-    ctx.clearRect(0, 0, w, h); t += 0.015;
+    ctx.clearRect(0, 0, w, h); t += REDUCED ? 0.004 : 0.015;
     if (activeTheme === 'waves') drawWaves();
     else if (activeTheme === 'hud') drawHud();
     else if (activeTheme === 'glass') drawGlass();
