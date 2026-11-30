@@ -95,7 +95,7 @@
     ctx.strokeStyle = 'rgba(251, 191, 36, 0.42)';
     ctx.lineWidth = 1.5;
     // دوائر إلكترونية جانبية (PCB Circuit Traces) مثل مفهوم 1
-    for (let side of) {
+    for (let side of [0, 1]) {
       for (let i = 0; i < 9; i++) {
         const startX = side === 0 ? 0 : w;
         const dir = side === 0 ? 1 : -1;
@@ -208,6 +208,38 @@
       const px = ((i * 73 + t * (9 * layer) + mx * 45 * layer) % w + w) % w;
       const py = ((i * 41 + my * 30 * layer) % h + h) % h;
       ctx.fillStyle = i % 3 === 0 ? '#f0abfc' : '#ffffff';
+      ctx.beginPath(); ctx.arc(px, py, layer * 1.1, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function drawHolo() {
+    drawTopGlow('rgba(16, 185, 129, 0.28)', 'transparent');
+    ctx.font = 'bold 15px monospace';
+    const cols = Math.floor(w / 24);
+    for (let i = 0; i < cols; i++) {
+      const headY = (t * (90 + (i % 5) * 20) + i * 67) % (h + 160);
+      for (let k = 0; k < 8; k++) {
+        const alpha = (1 - k / 8) * 0.85;
+        ctx.fillStyle = k === 0 ? 'rgba(209, 250, 229, ' + alpha + ')' : 'rgba(16, 185, 129, ' + alpha + ')';
+        ctx.fillText((i + k) % 2 === 0 ? '1' : '0', i * 24, headY - k * 18);
+      }
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    t += 0.015;
+    if (activeTheme === 'waves') drawWaves();
+    else if (activeTheme === 'hud') drawHud();
+    else if (activeTheme === 'glass') drawGlass();
+    else if (activeTheme === 'core3d') drawCore3D();
+    else if (activeTheme === 'neural') drawNeural();
+    else if (activeTheme === 'nebula') drawNebula();
+    else if (activeTheme === 'holo') drawHolo();
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
       ctx.beginPath(); ctx.arc(px, py, layer * 1.1, 0, Math.PI * 2); ctx.fill();
     }
   }
