@@ -66,7 +66,7 @@
     // هالة ضوئية علوية تتبع الماوس
     const gx = w * (0.3 + mx * 0.4), gy = h * (0.1 + my * 0.2);
     const glow = ctx.createRadialGradient(gx, gy, 10, gx, gy, w * 0.55);
-    glow.addColorStop(0, 'rgba(232, 184, 92, 0.22)');
+    glow.addColorStop(0, 'rgba(245, 190, 80, 0.45)');
     glow.addColorStop(0.5, 'rgba(56, 189, 248, 0.06)');
     glow.addColorStop(1, 'transparent');
     ctx.fillStyle = glow;
@@ -76,7 +76,7 @@
     for (let i = 0; i < 18; i++) {
       ctx.beginPath();
       const isCyan = i % 4 === 0;
-      ctx.strokeStyle = isCyan ? 'rgba(56, 189, 248, 0.24)' : `rgba(232, 184, 92, ${0.14 + (i % 5) * 0.05})`;
+      ctx.strokeStyle = isCyan ? 'rgba(56, 189, 248, 0.45)' : `rgba(232, 184, 92, ${0.14 + (i % 5) * 0.05})`;
       ctx.lineWidth = i % 3 === 0 ? 1.8 : 1.1;
       for (let x = 0; x <= w; x += 16) {
         const wave1 = Math.sin(x * 0.0035 + t + i * 0.32 + mx * 2.5) * 65;
@@ -100,7 +100,7 @@
 
   function drawHud() {
     // شبكة تكتيكية مع نقاط تقاطع
-    ctx.strokeStyle = 'rgba(245, 158, 11, 0.12)';
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.28)';
     ctx.lineWidth = 1;
     const step = 80;
     for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
@@ -139,7 +139,7 @@
     // كرات شفق سائل كبيرة متداخلة (Aurora Orbs)
     const orbs = [
       { x: 0.25 + Math.sin(t * 0.5) * 0.15 + (mx - 0.5) * 0.1, y: 0.3 + Math.cos(t * 0.4) * 0.12, r: 0.38, c1: 'rgba(56, 189, 248, 0.26)', c2: 'rgba(14, 165, 233, 0.05)' },
-      { x: 0.75 + Math.cos(t * 0.45) * 0.15 - (mx - 0.5) * 0.1, y: 0.55 + Math.sin(t * 0.35) * 0.15, r: 0.42, c1: 'rgba(232, 184, 92, 0.22)', c2: 'rgba(245, 158, 11, 0.04)' },
+      { x: 0.75 + Math.cos(t * 0.45) * 0.15 - (mx - 0.5) * 0.1, y: 0.55 + Math.sin(t * 0.35) * 0.15, r: 0.42, c1: 'rgba(245, 190, 80, 0.45)', c2: 'rgba(245, 158, 11, 0.04)' },
       { x: 0.5 + Math.sin(t * 0.3) * 0.2, y: 0.2 + Math.cos(t * 0.5) * 0.1, r: 0.32, c1: 'rgba(125, 211, 252, 0.18)', c2: 'transparent' }
     ];
     orbs.forEach(o => {
@@ -210,7 +210,7 @@
 
   function drawNebula() {
     const ng = ctx.createRadialGradient(w * 0.5, h * 0.35, 20, w * 0.5, h * 0.35, w * 0.55);
-    ng.addColorStop(0, 'rgba(232, 121, 249, 0.24)');
+    ng.addColorStop(0, 'rgba(232, 121, 249, 0.48)');
     ng.addColorStop(0.5, 'rgba(139, 92, 246, 0.08)');
     ng.addColorStop(1, 'transparent');
     ctx.fillStyle = ng; ctx.fillRect(0, 0, w, h);
