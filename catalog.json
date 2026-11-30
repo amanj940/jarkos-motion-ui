@@ -8,7 +8,7 @@
       "name": "Waves",
       "category": "Organic Motion",
       "accent": "#e8b85c",
-      "rtl_support": "full",
+      "rtl_support": "logical-css",
       "description": "موجات ذهبية حريرية متداخلة تتفاعل فيزيائياً مع مؤشر الفأرة."
     },
     {
@@ -16,7 +16,7 @@
       "name": "Cyber HUD",
       "category": "Sci-Fi / Telemetry",
       "accent": "#f59e0b",
-      "rtl_support": "full",
+      "rtl_support": "logical-css",
       "description": "واجهة رادارية رقمية مع خطوط مسح ضوئي وزوايا تقنية حادة."
     },
     {
@@ -24,7 +24,7 @@
       "name": "Liquid Glass",
       "category": "Glassmorphism",
       "accent": "#38bdf8",
-      "rtl_support": "full",
+      "rtl_support": "logical-css",
       "description": "طبقات زجاجية ضبابية مع كرات ضوئية سائلة تتحرك بانسيابية."
     },
     {
@@ -32,7 +32,7 @@
       "name": "3D Core",
       "category": "Spatial / Wireframe",
       "accent": "#eab308",
-      "rtl_support": "full",
+      "rtl_support": "logical-css",
       "description": "مجسم هندسي ثلاثي الأبعاد يدور في الفضاء ويتفاعل مع حركة المستخدم."
     },
     {
@@ -40,7 +40,7 @@
       "name": "Neural AI",
       "category": "AI / Network",
       "accent": "#38bdf8",
-      "rtl_support": "full",
+      "rtl_support": "logical-css",
       "description": "شبكة ذكاء اصطناعي من العقد والروابط العصبية المتفاعلة."
     },
     {
@@ -48,7 +48,7 @@
       "name": "Cosmic Nebula",
       "category": "Space / Parallax",
       "accent": "#e879f9",
-      "rtl_support": "full",
+      "rtl_support": "logical-css",
       "description": "فضاء نجوم وسديم كوني يتحرك بعمق ثلاثي الأبعاد (Parallax)."
     },
     {
@@ -56,7 +56,7 @@
       "name": "Matrix Hologram",
       "category": "Cyber / Data Stream",
       "accent": "#10b981",
-      "rtl_support": "full",
+      "rtl_support": "logical-css",
       "description": "شلال بيانات رقمي بأسلوب الهولوجرام الأخضر الزمردي."
     }
   ]

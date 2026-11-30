@@ -1,6 +1,6 @@
 ---
 name: jarkos-motion-ui
-description: Interactive 7-engine canvas motion & dark glassmorphic design system with full RTL/LTR support by Amanj Kozer (JARKOS 888).
+description: Interactive 7-engine canvas motion & dark glassmorphic design system with RTL/LTR-aware logical CSS by Amanj Kozer (JARKOS 888).
 version: 1.0.0
 ---
 
@@ -24,5 +24,5 @@ Use this skill when building modern dark-mode portfolios, AI dashboards, develop
 - Inject a single theme: `python3 cli/jarkos-ui.py init --theme neural --target ./public`
 
 ## Component Classes
-- `.jk-card`: Interactive card with cursor-tracking radial spotlight (`--mx`, `--my`) and logical RTL/LTR borders.
+- `.jk-card`: Interactive card with cursor-tracking radial spotlight (`--mx`, `--my`) and direction-aware (logical CSS) corner accents.
 - `.jk-btn-primary`: High-contrast accent CTA button with glow shadow.

@@ -1,6 +1,6 @@
 # JARKOS Motion UI ✨
 
-Modular 7-theme interactive motion & glassmorphism UI engine with HTML5 Canvas physics, zero dependencies, and full RTL/LTR support.
+Modular 7-theme interactive motion & glassmorphism UI engine with HTML5 Canvas physics, zero dependencies, and RTL/LTR-aware layout (logical CSS properties).
 
 ## 🎨 Included Themes
 - `waves` — Organic golden & cyan sine waves

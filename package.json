@@ -1,0 +1,45 @@
+{
+  "name": "jarkos-motion-ui",
+  "version": "1.1.0",
+  "description": "Modular 7-theme canvas motion & glassmorphism UI engine with zero dependencies, AI-agent skill installer, and RTL/LTR-aware components.",
+  "author": "Amanj Kozer (JARKOS 888)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amanj940/jarkos-motion-ui.git"
+  },
+  "homepage": "https://github.com/amanj940/jarkos-motion-ui#readme",
+  "bugs": {
+    "url": "https://github.com/amanj940/jarkos-motion-ui/issues"
+  },
+  "keywords": [
+    "ui",
+    "motion",
+    "canvas",
+    "glassmorphism",
+    "rtl",
+    "arabic",
+    "kurdish",
+    "ai-skills",
+    "claude-code",
+    "cursor",
+    "windsurf",
+    "copilot",
+    "gemini-cli"
+  ],
+  "files": [
+    "cli/",
+    "engines/",
+    "themes/",
+    "catalog.json",
+    "SKILL.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "bin": {
+    "jarkos-ui": "cli/jarkos-ui.py"
+  },
+  "engines": {
+    "python": ">=3.8"
+  }
+}
