@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-jk-theme="waves">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JARKOS Motion UI — Live Interactive Playground</title>
+  <link rel="stylesheet" href="../themes/jarkos-all.css" />
+  <style>
+    body {
+      margin: 0; font-family: system-ui, -apple-system, sans-serif;
+      background: var(--jk-bg-base); color: var(--jk-text-primary);
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; padding: 2rem; transition: background 0.5s ease;
+    }
+    .wrap { max-width: 900px; width: 100%; text-align: center; }
+    .badge {
+      display: inline-block; padding: 0.4rem 1rem; border-radius: 99px;
+      border: 1px solid var(--jk-accent); color: var(--jk-accent-strong);
+      font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem;
+    }
+    h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 0 0 0.8rem; }
+    p { color: var(--jk-text-secondary); max-width: 620px; margin: 0 auto 2rem; line-height: 1.6; }
+    .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2.5rem; }
+    .btn-mode {
+      background: var(--jk-surface); color: var(--jk-text-primary);
+      border: 1px solid var(--jk-border); padding: 0.55rem 1.1rem;
+      border-radius: 99px; cursor: pointer; font-weight: 600; transition: 0.25s;
+    }
+    .btn-mode:hover, .btn-mode.active {
+      background: var(--jk-accent); color: #06090e; border-color: var(--jk-accent);
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.2rem; text-align: start; }
+    .jk-card { padding: 1.5rem; }
+    .jk-card h3 { margin-top: 0; color: var(--jk-accent-strong); }
+    pre {
+      background: rgba(0,0,0,0.45); padding: 0.8rem; border-radius: 8px;
+      font-size: 0.82rem; overflow-x: auto; border: 1px solid var(--jk-border);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="badge">JARKOS Motion UI v1.0.0 • Interactive Playground</div>
+    <h1>7 Visual Engines. Zero Dependencies.</h1>
+    <p>Switch between hardware-accelerated HTML5 Canvas motion engines and RTL/LTR glassmorphic design tokens in real time.</p>
+
+    <div class="controls">
+      <button class="btn-mode active" onclick="pick('waves', this)">🌊 Waves</button>
+      <button class="btn-mode" onclick="pick('hud', this)">⚡ Cyber HUD</button>
+      <button class="btn-mode" onclick="pick('glass', this)">✨ Liquid Glass</button>
+      <button class="btn-mode" onclick="pick('core3d', this)">🧊 3D Core</button>
+      <button class="btn-mode" onclick="pick('neural', this)">🧠 Neural AI</button>
+      <button class="btn-mode" onclick="pick('nebula', this)">🌌 Nebula</button>
+      <button class="btn-mode" onclick="pick('holo', this)">🔮 Hologram</button>
+      <button class="btn-mode" onclick="pick('auto', this)">🎬 Auto Cycle</button>
+    </div>
+
+    <div class="grid">
+      <div class="jk-card">
+        <h3>1. CLI Installation</h3>
+        <pre>python3 cli/jarkos-ui.py init --theme all</pre>
+      </div>
+      <div class="jk-card">
+        <h3>2. HTML Integration</h3>
+        <pre>&lt;script src="jarkos-motion.js"&gt;&lt;/script&gt;</pre>
+      </div>
+      <div class="jk-card">
+        <h3>3. Switch Engine</h3>
+        <pre>JarkosMotion.setMode('neural');</pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="../engines/jarkos-motion.js"></script>
+  <script>
+    function pick(mode, btn) {
+      JarkosMotion.setMode(mode);
+      document.querySelectorAll('.btn-mode').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>
