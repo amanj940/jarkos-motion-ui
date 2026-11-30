@@ -1,0 +1,6 @@
+/* Theme 07: Matrix Hologram (Emerald Data Stream) */
+[data-jk-theme="holo"] {
+  --jk-bg-base: #030e0b; --jk-surface: rgba(5, 22, 18, 0.85); --jk-surface-hover: rgba(9, 36, 29, 0.96);
+  --jk-border: rgba(16, 185, 129, 0.34); --jk-accent: #10b981; --jk-accent-strong: #6ee7b7;
+  --jk-accent-glow: rgba(16, 185, 129, 0.35); --jk-radius: 8px; --jk-blur: blur(8px);
+}

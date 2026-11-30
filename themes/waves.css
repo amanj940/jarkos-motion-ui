@@ -1,0 +1,6 @@
+/* Theme 01: Waves (Organic Golden Motion) */
+[data-jk-theme="waves"] {
+  --jk-bg-base: #0a0e13; --jk-surface: rgba(16, 22, 31, 0.78); --jk-surface-hover: rgba(24, 33, 46, 0.95);
+  --jk-border: rgba(232, 184, 92, 0.16); --jk-accent: #e8b85c; --jk-accent-strong: #f5ca73;
+  --jk-accent-glow: rgba(232, 184, 92, 0.28); --jk-radius: 14px; --jk-blur: blur(12px);
+}

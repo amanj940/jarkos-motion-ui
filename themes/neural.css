@@ -1,0 +1,6 @@
+/* Theme 05: Neural AI (Autonomous Synaptic Network) */
+[data-jk-theme="neural"] {
+  --jk-bg-base: #060d18; --jk-surface: rgba(10, 20, 38, 0.78); --jk-surface-hover: rgba(16, 32, 58, 0.94);
+  --jk-border: rgba(56, 189, 248, 0.24); --jk-accent: #38bdf8; --jk-accent-strong: #bae6fd;
+  --jk-accent-glow: rgba(56, 189, 248, 0.34); --jk-radius: 16px; --jk-blur: blur(14px);
+}

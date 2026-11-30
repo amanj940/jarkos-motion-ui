@@ -1,0 +1,6 @@
+/* Theme 03: Liquid Glass (Apple-Inspired Frosted Orbs) */
+[data-jk-theme="glass"] {
+  --jk-bg-base: #070b14; --jk-surface: rgba(255, 255, 255, 0.05); --jk-surface-hover: rgba(255, 255, 255, 0.09);
+  --jk-border: rgba(255, 255, 255, 0.15); --jk-accent: #38bdf8; --jk-accent-strong: #7dd3fc;
+  --jk-accent-glow: rgba(56, 189, 248, 0.3); --jk-radius: 22px; --jk-blur: blur(24px);
+}

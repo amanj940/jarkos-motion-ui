@@ -1,0 +1,162 @@
+/* JARKOS Motion Engine v1.0.0 - Interactive Physics & 7 Visual Modes */
+(function () {
+  const THEMES = ['waves', 'hud', 'glass', 'core3d', 'neural', 'nebula', 'holo'];
+  let mode = localStorage.getItem('jk_mode') || 'waves';
+  let activeTheme = mode === 'auto' ? 'waves' : mode;
+  let autoTimer = null;
+
+  let canvas = document.getElementById('jk-motion-canvas');
+  if (!canvas) {
+    canvas = document.createElement('canvas');
+    canvas.id = 'jk-motion-canvas';
+    document.body.prepend(canvas);
+  }
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0, t = 0, mx = 0.5, my = 0.5;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  window.addEventListener('mousemove', (e) => {
+    mx = e.clientX / (w || 1);
+    my = e.clientY / (h || 1);
+    const card = e.target.closest('.jk-card');
+    if (card) {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }
+  });
+
+  function applyTheme(name) {
+    activeTheme = name;
+    document.documentElement.setAttribute('data-jk-theme', name);
+  }
+
+  window.JarkosMotion = {
+    setMode(newMode) {
+      mode = newMode;
+      localStorage.setItem('jk_mode', newMode);
+      clearInterval(autoTimer);
+      if (newMode === 'auto') {
+        let idx = THEMES.indexOf(activeTheme);
+        autoTimer = setInterval(() => {
+          idx = (idx + 1) % THEMES.length;
+          applyTheme(THEMES[idx]);
+        }, 12000);
+      } else {
+        applyTheme(newMode);
+      }
+    }
+  };
+  window.JarkosMotion.setMode(mode);
+
+  function drawWaves() {
+    for (let i = 0; i < 14; i++) {
+      ctx.beginPath();
+      ctx.strokeStyle = i % 3 === 0 ? 'rgba(56, 189, 248, 0.16)' : 'rgba(232, 184, 92, 0.22)';
+      ctx.lineWidth = 1.2;
+      for (let x = 0; x <= w; x += 20) {
+        const y = h * (0.45 + my * 0.25) + Math.sin(x * 0.004 + t + i * 0.35 + mx * 2) * 52 + (i - 7) * 14;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }
+
+  function drawHud() {
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.13)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let i = 0; i < 14; i++) {
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.48)';
+      ctx.fillRect((i * 137) % w, (t * 50 + i * 85) % h, 3, 14);
+    }
+  }
+
+  function drawGlass() {
+    for (let i = 0; i < 20; i++) {
+      const x = (Math.sin(t * 0.4 + i) * 0.4 + 0.5) * w;
+      const y = (Math.cos(t * 0.3 + i * 1.3) * 0.4 + 0.5) * h;
+      const r = 24 + (i % 5) * 14;
+      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+      g.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+      g.addColorStop(1, 'transparent');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function drawCore3D() {
+    ctx.strokeStyle = 'rgba(234, 179, 8, 0.09)';
+    for (let x = -h; x < w + h; x += 64) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - h * 0.6, h); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + h * 0.6, h); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
+    ctx.lineWidth = 1.4;
+    for (let k = 0; k < 3; k++) {
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5, h * 0.5, 72, 30, t + k * 1.05 + mx, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+  }
+
+
+
+  const nodes = Array.from({ length: 34 }, (_, i) => ({
+    x: ((i * 97) % 1000) / 1000, y: ((i * 53) % 1000) / 1000,
+    vx: Math.cos(i) * 0.0008, vy: Math.sin(i) * 0.0008
+  }));
+
+  function drawNeural() {
+    nodes.forEach((n, i) => {
+      n.x = (n.x + n.vx + 1) % 1; n.y = (n.y + n.vy + 1) % 1;
+      const px = n.x * w, py = n.y * h;
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+      ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+      for (let j = i + 1; j < nodes.length; j++) {
+        const qx = nodes[j].x * w, qy = nodes[j].y * h;
+        const d = Math.hypot(px - qx, py - qy);
+        if (d < 135) {
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 135) * 0.25})`;
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke();
+        }
+      }
+    });
+  }
+
+  function drawNebula() {
+    for (let i = 0; i < 42; i++) {
+      const px = ((i * 73 + t * (10 + (i % 4) * 5) + mx * 60) % w + w) % w;
+      const py = ((i * 41 + my * 40) % h + h) % h;
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(232, 121, 249, 0.55)' : 'rgba(248, 250, 252, 0.35)';
+      ctx.beginPath(); ctx.arc(px, py, (i % 3) + 1, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  function drawHolo() {
+    ctx.fillStyle = 'rgba(16, 185, 129, 0.42)';
+    ctx.font = '13px monospace';
+    for (let i = 0; i < Math.floor(w / 26); i++) {
+      ctx.fillText(i % 2 === 0 ? '1' : '0', i * 26, (t * 95 + i * 67) % h);
+    }
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, w, h); t += 0.015;
+    if (activeTheme === 'waves') drawWaves();
+    else if (activeTheme === 'hud') drawHud();
+    else if (activeTheme === 'glass') drawGlass();
+    else if (activeTheme === 'core3d') drawCore3D();
+    else if (activeTheme === 'neural') drawNeural();
+    else if (activeTheme === 'nebula') drawNebula();
+    else if (activeTheme === 'holo') drawHolo();
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();

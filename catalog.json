@@ -1,0 +1,63 @@
+{
+  "name": "JARKOS Motion & Theme UI",
+  "version": "1.0.0",
+  "author": "Amanj Kozer (JARKOS 888)",
+  "styles": [
+    {
+      "id": "waves",
+      "name": "Waves",
+      "category": "Organic Motion",
+      "accent": "#e8b85c",
+      "rtl_support": "full",
+      "description": "موجات ذهبية حريرية متداخلة تتفاعل فيزيائياً مع مؤشر الفأرة."
+    },
+    {
+      "id": "hud",
+      "name": "Cyber HUD",
+      "category": "Sci-Fi / Telemetry",
+      "accent": "#f59e0b",
+      "rtl_support": "full",
+      "description": "واجهة رادارية رقمية مع خطوط مسح ضوئي وزوايا تقنية حادة."
+    },
+    {
+      "id": "glass",
+      "name": "Liquid Glass",
+      "category": "Glassmorphism",
+      "accent": "#38bdf8",
+      "rtl_support": "full",
+      "description": "طبقات زجاجية ضبابية مع كرات ضوئية سائلة تتحرك بانسيابية."
+    },
+    {
+      "id": "core3d",
+      "name": "3D Core",
+      "category": "Spatial / Wireframe",
+      "accent": "#eab308",
+      "rtl_support": "full",
+      "description": "مجسم هندسي ثلاثي الأبعاد يدور في الفضاء ويتفاعل مع حركة المستخدم."
+    },
+    {
+      "id": "neural",
+      "name": "Neural AI",
+      "category": "AI / Network",
+      "accent": "#38bdf8",
+      "rtl_support": "full",
+      "description": "شبكة ذكاء اصطناعي من العقد والروابط العصبية المتفاعلة."
+    },
+    {
+      "id": "nebula",
+      "name": "Cosmic Nebula",
+      "category": "Space / Parallax",
+      "accent": "#e879f9",
+      "rtl_support": "full",
+      "description": "فضاء نجوم وسديم كوني يتحرك بعمق ثلاثي الأبعاد (Parallax)."
+    },
+    {
+      "id": "holo",
+      "name": "Matrix Hologram",
+      "category": "Cyber / Data Stream",
+      "accent": "#10b981",
+      "rtl_support": "full",
+      "description": "شلال بيانات رقمي بأسلوب الهولوجرام الأخضر الزمردي."
+    }
+  ]
+}

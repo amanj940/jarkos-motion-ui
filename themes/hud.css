@@ -1,0 +1,10 @@
+/* Theme 02: Cyber HUD (Sci-Fi Telemetry) */
+[data-jk-theme="hud"] {
+  --jk-bg-base: #04080d; --jk-surface: rgba(8, 18, 28, 0.86); --jk-surface-hover: rgba(14, 30, 44, 0.96);
+  --jk-border: rgba(245, 158, 11, 0.28); --jk-accent: #f59e0b; --jk-accent-strong: #fbbf24;
+  --jk-accent-glow: rgba(245, 158, 11, 0.32); --jk-radius: 4px; --jk-blur: blur(6px);
+}
+[data-jk-theme="hud"] .jk-card::after {
+  content: ""; position: absolute; top: 0; inset-inline-end: 0; width: 14px; height: 14px;
+  border-top: 2px solid var(--jk-accent); border-inline-end: 2px solid var(--jk-accent); pointer-events: none;
+}

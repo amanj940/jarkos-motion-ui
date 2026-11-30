@@ -1,0 +1,139 @@
+/* ==========================================================================
+   JARKOS Motion UI - Core Design Tokens & Interactive Physics (v1.0.0)
+   Author: Amanj Kozer (JARKOS 888)
+   License: MIT
+   ========================================================================== */
+
+:root {
+  --jk-bg-base: #0a0e13;
+  --jk-surface: rgba(18, 24, 33, 0.76);
+  --jk-surface-hover: rgba(26, 35, 48, 0.94);
+  --jk-border: rgba(255, 255, 255, 0.09);
+  --jk-accent: #e8b85c;
+  --jk-accent-strong: #f5ca73;
+  --jk-accent-glow: rgba(232, 184, 92, 0.28);
+  --jk-text-primary: #f8fafc;
+  --jk-text-secondary: #9aa5b4;
+  --jk-radius: 14px;
+  --jk-blur: blur(12px);
+  --jk-transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#jk-motion-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.jk-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--jk-surface);
+  border: 1px solid var(--jk-border);
+  border-radius: var(--jk-radius);
+  backdrop-filter: var(--jk-blur);
+  -webkit-backdrop-filter: var(--jk-blur);
+  transition: var(--jk-transition);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.jk-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--jk-accent-glow), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.jk-card:hover {
+  background: var(--jk-surface-hover);
+  border-color: var(--jk-accent);
+  box-shadow: 0 12px 32px -10px var(--jk-accent-glow);
+}
+
+.jk-card:hover::before {
+  opacity: 1;
+}
+
+.jk-btn-primary {
+  background: var(--jk-accent);
+  color: #06090e;
+  border: 1px solid var(--jk-accent);
+  border-radius: calc(var(--jk-radius) * 0.7);
+  font-weight: 700;
+  transition: var(--jk-transition);
+  box-shadow: 0 4px 20px var(--jk-accent-glow);
+}
+
+.jk-btn-primary:hover {
+  background: var(--jk-accent-strong);
+  transform: translateY(-2px);
+}
+
+/* احترام إعدادات تقليل الحركة في نظام التشغيل */
+@media (prefers-reduced-motion: reduce) {
+  #jk-motion-canvas { display: none !important; }
+  .jk-card { transform: none !important; transition: none !important; }
+}
+
+/* Theme 01: Waves (Organic Golden Motion) */
+[data-jk-theme="waves"] {
+  --jk-bg-base: #0a0e13; --jk-surface: rgba(16, 22, 31, 0.78); --jk-surface-hover: rgba(24, 33, 46, 0.95);
+  --jk-border: rgba(232, 184, 92, 0.16); --jk-accent: #e8b85c; --jk-accent-strong: #f5ca73;
+  --jk-accent-glow: rgba(232, 184, 92, 0.28); --jk-radius: 14px; --jk-blur: blur(12px);
+}
+
+/* Theme 02: Cyber HUD (Sci-Fi Telemetry) */
+[data-jk-theme="hud"] {
+  --jk-bg-base: #04080d; --jk-surface: rgba(8, 18, 28, 0.86); --jk-surface-hover: rgba(14, 30, 44, 0.96);
+  --jk-border: rgba(245, 158, 11, 0.28); --jk-accent: #f59e0b; --jk-accent-strong: #fbbf24;
+  --jk-accent-glow: rgba(245, 158, 11, 0.32); --jk-radius: 4px; --jk-blur: blur(6px);
+}
+[data-jk-theme="hud"] .jk-card::after {
+  content: ""; position: absolute; top: 0; inset-inline-end: 0; width: 14px; height: 14px;
+  border-top: 2px solid var(--jk-accent); border-inline-end: 2px solid var(--jk-accent); pointer-events: none;
+}
+
+/* Theme 03: Liquid Glass (Apple-Inspired Frosted Orbs) */
+[data-jk-theme="glass"] {
+  --jk-bg-base: #070b14; --jk-surface: rgba(255, 255, 255, 0.05); --jk-surface-hover: rgba(255, 255, 255, 0.09);
+  --jk-border: rgba(255, 255, 255, 0.15); --jk-accent: #38bdf8; --jk-accent-strong: #7dd3fc;
+  --jk-accent-glow: rgba(56, 189, 248, 0.3); --jk-radius: 22px; --jk-blur: blur(24px);
+}
+
+/* Theme 04: 3D Core (Spatial Wireframe Geometry) */
+[data-jk-theme="core3d"] {
+  --jk-bg-base: #080a0f; --jk-surface: rgba(18, 20, 29, 0.82); --jk-surface-hover: rgba(28, 31, 44, 0.95);
+  --jk-border: rgba(234, 179, 8, 0.24); --jk-accent: #eab308; --jk-accent-strong: #fde047;
+  --jk-accent-glow: rgba(234, 179, 8, 0.3); --jk-radius: 12px; --jk-blur: blur(12px);
+}
+
+/* Theme 05: Neural AI (Autonomous Synaptic Network) */
+[data-jk-theme="neural"] {
+  --jk-bg-base: #060d18; --jk-surface: rgba(10, 20, 38, 0.78); --jk-surface-hover: rgba(16, 32, 58, 0.94);
+  --jk-border: rgba(56, 189, 248, 0.24); --jk-accent: #38bdf8; --jk-accent-strong: #bae6fd;
+  --jk-accent-glow: rgba(56, 189, 248, 0.34); --jk-radius: 16px; --jk-blur: blur(14px);
+}
+
+/* Theme 06: Cosmic Nebula (Deep Space Parallax) */
+[data-jk-theme="nebula"] {
+  --jk-bg-base: #090512; --jk-surface: rgba(24, 12, 42, 0.74); --jk-surface-hover: rgba(36, 18, 62, 0.92);
+  --jk-border: rgba(232, 121, 249, 0.26); --jk-accent: #e879f9; --jk-accent-strong: #f5d0fe;
+  --jk-accent-glow: rgba(232, 121, 249, 0.35); --jk-radius: 18px; --jk-blur: blur(18px);
+}
+
+/* Theme 07: Matrix Hologram (Emerald Data Stream) */
+[data-jk-theme="holo"] {
+  --jk-bg-base: #030e0b; --jk-surface: rgba(5, 22, 18, 0.85); --jk-surface-hover: rgba(9, 36, 29, 0.96);
+  --jk-border: rgba(16, 185, 129, 0.34); --jk-accent: #10b981; --jk-accent-strong: #6ee7b7;
+  --jk-accent-glow: rgba(16, 185, 129, 0.35); --jk-radius: 8px; --jk-blur: blur(8px);
+}
+

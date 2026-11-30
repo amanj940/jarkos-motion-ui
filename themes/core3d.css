@@ -1,0 +1,6 @@
+/* Theme 04: 3D Core (Spatial Wireframe Geometry) */
+[data-jk-theme="core3d"] {
+  --jk-bg-base: #080a0f; --jk-surface: rgba(18, 20, 29, 0.82); --jk-surface-hover: rgba(28, 31, 44, 0.95);
+  --jk-border: rgba(234, 179, 8, 0.24); --jk-accent: #eab308; --jk-accent-strong: #fde047;
+  --jk-accent-glow: rgba(234, 179, 8, 0.3); --jk-radius: 12px; --jk-blur: blur(12px);
+}

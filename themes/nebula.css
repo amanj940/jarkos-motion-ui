@@ -1,0 +1,6 @@
+/* Theme 06: Cosmic Nebula (Deep Space Parallax) */
+[data-jk-theme="nebula"] {
+  --jk-bg-base: #090512; --jk-surface: rgba(24, 12, 42, 0.74); --jk-surface-hover: rgba(36, 18, 62, 0.92);
+  --jk-border: rgba(232, 121, 249, 0.26); --jk-accent: #e879f9; --jk-accent-strong: #f5d0fe;
+  --jk-accent-glow: rgba(232, 121, 249, 0.35); --jk-radius: 18px; --jk-blur: blur(18px);
+}

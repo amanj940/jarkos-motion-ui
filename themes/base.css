@@ -1,0 +1,85 @@
+/* ==========================================================================
+   JARKOS Motion UI - Core Design Tokens & Interactive Physics (v1.0.0)
+   Author: Amanj Kozer (JARKOS 888)
+   License: MIT
+   ========================================================================== */
+
+:root {
+  --jk-bg-base: #0a0e13;
+  --jk-surface: rgba(18, 24, 33, 0.76);
+  --jk-surface-hover: rgba(26, 35, 48, 0.94);
+  --jk-border: rgba(255, 255, 255, 0.09);
+  --jk-accent: #e8b85c;
+  --jk-accent-strong: #f5ca73;
+  --jk-accent-glow: rgba(232, 184, 92, 0.28);
+  --jk-text-primary: #f8fafc;
+  --jk-text-secondary: #9aa5b4;
+  --jk-radius: 14px;
+  --jk-blur: blur(12px);
+  --jk-transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#jk-motion-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.jk-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--jk-surface);
+  border: 1px solid var(--jk-border);
+  border-radius: var(--jk-radius);
+  backdrop-filter: var(--jk-blur);
+  -webkit-backdrop-filter: var(--jk-blur);
+  transition: var(--jk-transition);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.jk-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--jk-accent-glow), transparent 45%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.jk-card:hover {
+  background: var(--jk-surface-hover);
+  border-color: var(--jk-accent);
+  box-shadow: 0 12px 32px -10px var(--jk-accent-glow);
+}
+
+.jk-card:hover::before {
+  opacity: 1;
+}
+
+.jk-btn-primary {
+  background: var(--jk-accent);
+  color: #06090e;
+  border: 1px solid var(--jk-accent);
+  border-radius: calc(var(--jk-radius) * 0.7);
+  font-weight: 700;
+  transition: var(--jk-transition);
+  box-shadow: 0 4px 20px var(--jk-accent-glow);
+}
+
+.jk-btn-primary:hover {
+  background: var(--jk-accent-strong);
+  transform: translateY(-2px);
+}
+
+/* احترام إعدادات تقليل الحركة في نظام التشغيل */
+@media (prefers-reduced-motion: reduce) {
+  #jk-motion-canvas { display: none !important; }
+  .jk-card { transform: none !important; transition: none !important; }
+}
