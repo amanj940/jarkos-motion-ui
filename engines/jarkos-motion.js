@@ -27,9 +27,16 @@
     const card = e.target.closest('.jk-card');
     if (card) {
       const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      card.style.setProperty('--mx', `${x}px`);
+      card.style.setProperty('--my', `${y}px`);
+      const rx = ((y / r.height) - 0.5) * -7;
+      const ry = ((x / r.width) - 0.5) * 7;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
     }
+    document.querySelectorAll('.jk-card').forEach(c => {
+      if (c !== card) c.style.transform = '';
+    });
   });
 
   function applyTheme(name) {
@@ -173,22 +180,28 @@
     });
   }
 
-  const nodes = Array.from({ length: 34 }, (_, i) => ({
+  const nodes = Array.from({ length: 42 }, (_, i) => ({
     x: ((i * 97) % 1000) / 1000, y: ((i * 53) % 1000) / 1000,
-    vx: Math.cos(i) * 0.0008, vy: Math.sin(i) * 0.0008
+    vx: Math.cos(i) * 0.0009, vy: Math.sin(i) * 0.0009
   }));
 
   function drawNeural() {
+    const mpx = mx * w, mpy = my * h;
     nodes.forEach((n, i) => {
       n.x = (n.x + n.vx + 1) % 1; n.y = (n.y + n.vy + 1) % 1;
       const px = n.x * w, py = n.y * h;
-      ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
-      ctx.beginPath(); ctx.arc(px, py, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(56, 189, 248, 0.7)';
+      ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI * 2); ctx.fill();
+      const md = Math.hypot(px - mpx, py - mpy);
+      if (md < 170) {
+        ctx.strokeStyle = `rgba(186, 230, 253, ${(1 - md / 170) * 0.55})`;
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(mpx, mpy); ctx.stroke();
+      }
       for (let j = i + 1; j < nodes.length; j++) {
         const qx = nodes[j].x * w, qy = nodes[j].y * h;
         const d = Math.hypot(px - qx, py - qy);
-        if (d < 135) {
-          ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 135) * 0.25})`;
+        if (d < 140) {
+          ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - d / 140) * 0.28})`;
           ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(qx, qy); ctx.stroke();
         }
       }
@@ -196,19 +209,30 @@
   }
 
   function drawNebula() {
-    for (let i = 0; i < 42; i++) {
-      const px = ((i * 73 + t * (10 + (i % 4) * 5) + mx * 60) % w + w) % w;
-      const py = ((i * 41 + my * 40) % h + h) % h;
-      ctx.fillStyle = i % 3 === 0 ? 'rgba(232, 121, 249, 0.55)' : 'rgba(248, 250, 252, 0.35)';
-      ctx.beginPath(); ctx.arc(px, py, (i % 3) + 1, 0, Math.PI * 2); ctx.fill();
+    const ng = ctx.createRadialGradient(w * 0.5, h * 0.35, 20, w * 0.5, h * 0.35, w * 0.55);
+    ng.addColorStop(0, 'rgba(232, 121, 249, 0.24)');
+    ng.addColorStop(0.5, 'rgba(139, 92, 246, 0.08)');
+    ng.addColorStop(1, 'transparent');
+    ctx.fillStyle = ng; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 65; i++) {
+      const layer = (i % 3) + 1;
+      const px = ((i * 73 + t * (8 * layer) + mx * 40 * layer) % w + w) % w;
+      const py = ((i * 41 + my * 25 * layer) % h + h) % h;
+      ctx.fillStyle = i % 4 === 0 ? 'rgba(232, 121, 249, 0.75)' : 'rgba(248, 250, 252, 0.5)';
+      ctx.beginPath(); ctx.arc(px, py, layer * 0.9, 0, Math.PI * 2); ctx.fill();
     }
   }
 
   function drawHolo() {
-    ctx.fillStyle = 'rgba(16, 185, 129, 0.42)';
-    ctx.font = '13px monospace';
-    for (let i = 0; i < Math.floor(w / 26); i++) {
-      ctx.fillText(i % 2 === 0 ? '1' : '0', i * 26, (t * 95 + i * 67) % h);
+    ctx.font = 'bold 14px monospace';
+    const cols = Math.floor(w / 24);
+    for (let i = 0; i < cols; i++) {
+      const headY = (t * (85 + (i % 5) * 18) + i * 67) % (h + 160);
+      for (let k = 0; k < 7; k++) {
+        const alpha = (1 - k / 7) * 0.65;
+        ctx.fillStyle = k === 0 ? `rgba(167, 243, 208, ${alpha})` : `rgba(16, 185, 129, ${alpha})`;
+        ctx.fillText((i + k) % 2 === 0 ? '1' : '0', i * 24, headY - k * 18);
+      }
     }
   }
 
