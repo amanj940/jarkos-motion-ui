@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "themes": {
+    "waves":  { "motion": "Sine waves follow pointer Y; 16 strokes, ~60fps. Keep density low on mobile.", "intensity": "low", "reduced_motion": "Engine runs at 0.27x speed; canvas stays visible." },
+    "hud":    { "motion": "PCB pulses, rotating HUD rings and a laser scanline. Most detailed theme.", "intensity": "high", "reduced_motion": "Engine runs at 0.27x speed; canvas stays visible." },
+    "glass":  { "motion": "18 floating radial orbs with soft drift.", "intensity": "medium", "reduced_motion": "Engine runs at 0.27x speed; canvas stays visible." },
+    "core3d": { "motion": "Rotating 12-vertex wireframe with perspective grid lines.", "intensity": "medium", "reduced_motion": "Engine runs at 0.27x speed; canvas stays visible." },
+    "neural": { "motion": "42 drifting nodes linked by proximity; nodes connect to the cursor.", "intensity": "high", "reduced_motion": "Engine runs at 0.27x speed; canvas stays visible." },
+    "nebula": { "motion": "70 parallax stars across three depth layers.", "intensity": "low", "reduced_motion": "Engine runs at 0.27x speed; canvas stays visible." },
+    "holo":   { "motion": "Matrix-style binary columns falling at varied speeds.", "intensity": "medium", "reduced_motion": "Engine runs at 0.27x speed; canvas stays visible." }
+  },
+  "global_rules": [
+    "Animate only transform and opacity on cards; avoid animating layout properties.",
+    "Respect prefers-reduced-motion by slowing the canvas, not hiding it.",
+    "Use logical CSS properties (inset-inline-start/end, margin-inline, padding-inline) so RTL layouts mirror correctly.",
+    "The canvas is a fixed overlay by default (z-index 5, mix-blend-mode screen in jarkos-all.css). For a background-only layout, set its z-index below your sections instead."
+  ]
+}
