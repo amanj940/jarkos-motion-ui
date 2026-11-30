@@ -62,6 +62,9 @@
   };
   window.JarkosMotion.setMode(mode);
 
+  document.querySelectorAll('.stat-card, .service-card, .project-card, .pkg-card, .card').forEach(el => el.classList.add('jk-card'));
+
+
   function drawWaves() {
     // هالة ضوئية علوية تتبع الماوس
     const gx = w * (0.3 + mx * 0.4), gy = h * (0.1 + my * 0.2);
