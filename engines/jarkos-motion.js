@@ -14,7 +14,7 @@
     document.body.prepend(canvas);
   }
   const ctx = canvas.getContext('2d');
-  let w = 0, h = 0, t = 0, mx = 0.5, my = 0.5;
+  let w = 0, h = 0, t = 0, mx = 0.5, my = 0.5, speed = 1;
 
   function resize() {
     w = canvas.width = window.innerWidth;
@@ -47,6 +47,8 @@
   }
 
   window.JarkosMotion = {
+    setSpeed(v) { speed = Math.max(0, Math.min(3, Number(v) || 1)); },
+    getSpeed() { return speed; },
     setMode(newMode) {
       mode = newMode;
       localStorage.setItem('jk_mode', newMode);
@@ -242,7 +244,7 @@
   }
 
   function animate() {
-    ctx.clearRect(0, 0, w, h); t += REDUCED ? 0.004 : 0.015;
+    ctx.clearRect(0, 0, w, h); t += (REDUCED ? 0.004 : 0.015) * speed;
     if (activeTheme === 'waves') drawWaves();
     else if (activeTheme === 'hud') drawHud();
     else if (activeTheme === 'glass') drawGlass();
