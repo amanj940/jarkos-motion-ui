@@ -1,0 +1,8 @@
+id,bg,surface,accent,accent_strong,secondary
+waves,#07090d,rgba(22;27;36;0.88),#e8b85c,#f7d082,#38bdf8
+hud,#03060a,rgba(8;15;24;0.92),#f59e0b,#fbbf24,#fde047
+glass,#050811,rgba(255;255;255;0.035),#38bdf8,#e0f2fe,#818cf8
+core3d,#08090d,#11141d,#eab308,#fde047,#f59e0b
+neural,#040914,rgba(8;18;36;0.84),#0ea5e9,#7dd3fc,#a78bfa
+nebula,#080410,rgba(20;10;36;0.82),#d946ef,#f5d0fe,#8b5cf6
+holo,#020a08,rgba(4;24;18;0.35),#10b981,#6ee7b7,#22d3ee

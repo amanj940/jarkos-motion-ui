@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""
+JARKOS Motion UI — design intelligence search (BM25 over CSV domains).
+
+Usage:
+  search.py "<query>" [--domain styles|palettes|typography|motion|rtl|rules|anti_patterns] [-n 3] [--json]
+  search.py --design-system "<brief>" [--rtl] [--style <id>] [--out design-system]
+
+Data lives in ../data relative to this file, so the same script works from the repo
+(skills/jarkos-motion-ui/scripts) and from an installed skill folder (.claude/skills/...).
+Standard library only.
+"""
+import argparse, csv, json, math, os, re, sys
+from collections import Counter
+
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data")
+DOMAINS = ["styles", "palettes", "typography", "motion", "rtl", "rules", "anti_patterns"]
+K1, B = 1.5, 0.75
+STOP = {"a", "an", "the", "and", "or", "of", "for", "to", "in", "on", "with", "my", "our",
+        "is", "are", "this", "that", "it", "be", "we", "i", "build", "make", "design"}
+
+
+def tokenize(text):
+    return [t for t in re.findall(r"\w+", text.lower()) if t not in STOP]
+
+
+def load(domain):
+    path = os.path.join(DATA_DIR, f"{domain}.csv")
+    if not os.path.exists(path):
+        raise SystemExit(f"missing data file: {path}")
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def doc_text(row):
+    # Keywords count twice so explicit tags outrank incidental word matches.
+    kw = row.get("keywords", "")
+    return " ".join(row.values()) + " " + kw.replace("|", " ")
+
+
+def bm25(query, rows):
+    docs = [tokenize(doc_text(r)) for r in rows]
+    n = len(docs)
+    if n == 0:
+        return []
+    avgdl = sum(len(d) for d in docs) / n
+    df = Counter()
+    for d in docs:
+        df.update(set(d))
+    q_terms = set(tokenize(query))
+    scored = []
+    for row, d in zip(rows, docs):
+        tf = Counter(d)
+        s = 0.0
+        for term in q_terms:
+            if term not in tf:
+                continue
+            idf = math.log((n - df[term] + 0.5) / (df[term] + 0.5) + 1)
+            f = tf[term]
+            s += idf * f * (K1 + 1) / (f + K1 * (1 - B + B * len(d) / avgdl))
+        if s > 0:
+            scored.append((s, row))
+    scored.sort(key=lambda x: x[0], reverse=True)
+    return scored
+
+
+def search(query, domain=None, n=3):
+    domains = [domain] if domain else DOMAINS
+    hits = []
+    for dom in domains:
+        for score, row in bm25(query, load(dom)):
+            hits.append({"domain": dom, "score": round(score, 3), "row": row})
+    hits.sort(key=lambda h: h["score"], reverse=True)
+    return hits[:n]
+
+
+def by_id(domain, row_id):
+    for r in load(domain):
+        if r.get("id") == row_id:
+            return r
+    return None
+
+
+def css_value(v):
+    # CSV stores rgba components with semicolons (no commas) to keep the file simple.
+    return v.replace(";", ",") if v.startswith("rgba") else v
+
+
+def design_system(brief, rtl=False, style_id=None):
+    if style_id:
+        style = by_id("styles", style_id)
+        if style is None:
+            raise SystemExit(f"unknown style id: {style_id}")
+    else:
+        top = search(brief, "styles", 1)
+        style = top[0]["row"] if top else by_id("styles", "waves")
+    theme = style["id"]
+
+    palette = by_id("palettes", theme) or by_id("palettes", "waves")
+    motion = next((r for r in load("motion") if r["theme"] == theme), None)
+
+    typo_query = brief + (" arabic rtl" if rtl else "")
+    typo_rows = load("typography")
+    if rtl:
+        # JetBrains Mono has no Arabic glyphs, so RTL headings must use an Arabic-capable face.
+        typo_rows = [r for r in typo_rows if r["heading_font"] == "Cairo"]
+    typo_hits = bm25(typo_query, typo_rows)
+    typography = typo_hits[0][1] if typo_hits else by_id("typography", "classic-arabic")
+
+    anti = [h["row"] for h in search(brief, "anti_patterns", 5)]
+    rules = load("rules")
+    rtl_rules = load("rtl") if rtl else []
+    return {
+        "brief": brief, "rtl": rtl, "style": style, "palette": palette,
+        "motion": motion, "typography": typography, "anti": anti,
+        "rules": rules, "rtl_rules": rtl_rules,
+    }
+
+
+def render_master(ds):
+    style, pal, mot, typo = ds["style"], ds["palette"], ds["motion"], ds["typography"]
+    dir_attr = 'dir="rtl" lang="ar"' if ds["rtl"] else 'dir="ltr" lang="en"'
+    lines = [
+        "# MASTER.md — JARKOS Motion Design System", "",
+        f"**Brief:** {ds['brief']}",
+        f"**Direction:** {'RTL (Arabic / Kurdish)' if ds['rtl'] else 'LTR'}", "",
+        "## Style", f"- Theme: `{style['id']}` — {style['name']} ({style['category']})",
+        f"- Best for: {style['best_for'].replace('|', ', ')}", f"- Radius: {style['radius']}", "",
+    ]
+    if mot:
+        lines += ["## Motion", f"- {mot['motion']}", f"- Intensity: {mot['intensity']}",
+                  f"- Reduced motion: {mot['reduced_motion']}", ""]
+    if pal:
+        lines += ["## Palette", "| Token | Value |", "|---|---|"]
+        for k in ["bg", "surface", "accent", "accent_strong", "secondary"]:
+            lines.append(f"| {k} | `{css_value(pal[k])}` |")
+        lines.append("")
+    lines += ["## Typography",
+              f"- Heading: {typo['heading_font']} · Body: {typo['body_font']}",
+              f"- Mood: {typo['mood']} · RTL: {typo['rtl_support']}",
+              f"- Note: {typo['notes']}", ""]
+    lines += ["## HTML", "```html", f'<html {dir_attr} data-jk-theme="{style["id"]}">',
+              '<link rel="stylesheet" href="./jarkos-ui/jarkos-ui.css">',
+              '<script src="./jarkos-ui/jarkos-motion.js" defer></script>', "```", ""]
+    lines += ["## Rules"] + [f"- {r['rule']}" for r in ds["rules"]] + [""]
+    if ds["rtl_rules"]:
+        lines += ["## RTL rules"] + [f"- {r['rule']}" for r in ds["rtl_rules"]] + [""]
+    lines += ["## Anti-patterns to avoid"] + [f"- **{a['id']}:** {a['rule']}" for a in ds["anti"]]
+    lines += ["", "_Generated by search.py --design-system. Tokens are in tokens.css._", ""]
+    return "\n".join(lines)
+
+
+TOKEN_NAMES = {  # palette column -> CSS custom property read by themes/*.css
+    "bg": "--jk-bg-base", "surface": "--jk-surface", "accent": "--jk-accent",
+    "accent_strong": "--jk-accent-strong", "secondary": "--jk-secondary",
+}
+
+
+def render_tokens(ds):
+    pal = ds["palette"]
+    lines = [f"  {TOKEN_NAMES[k]}: {css_value(pal[k])};" for k in TOKEN_NAMES]
+    return (f"/* Generated by search.py — theme: {ds['style']['id']} */\n"
+            ":root {\n" + "\n".join(lines) + "\n}\n")
+
+
+def print_hits(hits):
+    for h in hits:
+        row = h["row"]
+        title = row.get("name") or row.get("id") or ""
+        body = row.get("rule") or row.get("motion") or row.get("best_for") or row.get("mood") or ""
+        print(f"[{h['domain']}] {title} (score {h['score']})\n    {body}")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description="JARKOS Motion UI design intelligence search")
+    p.add_argument("query", nargs="?", help="search text, or the brief with --design-system")
+    p.add_argument("--domain", choices=DOMAINS)
+    p.add_argument("-n", type=int, default=3)
+    p.add_argument("--json", action="store_true")
+    p.add_argument("--design-system", action="store_true", help="write MASTER.md and tokens.css")
+    p.add_argument("--rtl", action="store_true")
+    p.add_argument("--style", help="force a style id instead of auto-selecting")
+    p.add_argument("--out", default="design-system")
+    args = p.parse_args(argv)
+
+    if not args.query:
+        p.error("a query is required")
+
+    if args.design_system:
+        ds = design_system(args.query, rtl=args.rtl, style_id=args.style)
+        os.makedirs(args.out, exist_ok=True)
+        with open(os.path.join(args.out, "MASTER.md"), "w", encoding="utf-8") as f:
+            f.write(render_master(ds))
+        with open(os.path.join(args.out, "tokens.css"), "w", encoding="utf-8") as f:
+            f.write(render_tokens(ds))
+        print(f"theme: {ds['style']['id']} ({ds['style']['name']})")
+        print(f"wrote {os.path.join(args.out, 'MASTER.md')} and tokens.css")
+        return
+
+    hits = search(args.query, args.domain, args.n)
+    if args.json:
+        print(json.dumps([{"domain": h["domain"], "score": h["score"], **h["row"]} for h in hits],
+                         ensure_ascii=False, indent=2))
+    elif not hits:
+        print("no matches; try broader keywords or another --domain")
+    else:
+        print_hits(hits)
+
+
+if __name__ == "__main__":
+    main()

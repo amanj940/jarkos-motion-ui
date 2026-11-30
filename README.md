@@ -81,8 +81,8 @@ Direction-sensitive parts of the CSS (such as the HUD corner accents) use logica
 
 - `engines/jarkos-motion.js`: canvas engine. Reduced-motion users get a slower animation, not a hidden canvas.
 - `themes/`: CSS per theme; `jarkos-all.css` bundles all of them.
-- `cli/jarkos-ui.py`: installer and generator.
-- `data/`: intents, palettes, motion rules, and anti-patterns used by `generate`.
+- `cli/jarkos-ui.py`: installer, search and generator. `search` queries the data, `generate` builds a design system, and `init --ai claude` installs the skill with its scripts and data.
+- `skills/jarkos-motion-ui/`: the skill. `SKILL.md` is the agent instructions, `data/*.csv` holds the design data (styles, palettes, typography, motion, RTL, rules, anti-patterns), and `scripts/search.py` runs BM25 search and generates `MASTER.md` and `tokens.css`.
 - `docs/index.html`: the live gallery. The site root redirects here.
 
 Check syntax with `node --check engines/jarkos-motion.js` and `python3 -m py_compile cli/jarkos-ui.py`.

@@ -1,0 +1,9 @@
+id,rule,keywords
+hide-canvas-reduced-motion,Never display none the motion canvas for reduced-motion users; slow it instead,accessibility|reduced|canvas|hide|motion
+defer-race,Do not reference the canvas from an inline script placed before the engine loads,script|race|defer|init|canvas
+malformed-urls,Do not build external URLs by concatenating a scheme that already contains ://,urls|links|fonts|social|href|scheme
+unpinned-cdn,Do not load the engine from a branch reference; pin to a release tag,cdn|branch|pin|release|deploy
+rtl-physical,Avoid left and right in layout CSS on RTL capable pages,rtl|layout|left|right|direction
+too-many-particles,Do not exceed about 100 canvas nodes on mobile,performance|mobile|particles|canvas|nodes
+text-over-motion,Do not place body copy directly over a bright screen-blended canvas,readability|contrast|text|canvas|glass
+banking-gradient,Avoid generic purple to pink gradients for banking government or healthcare products,banking|finance|government|healthcare|gradient|trust

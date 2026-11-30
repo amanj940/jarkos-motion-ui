@@ -4,9 +4,15 @@
   "summary": "Interactive 7-theme canvas motion and glassmorphism UI for AI-built dashboards, portfolios and landing pages.",
   "author": "Amanj Kozer (JARKOS 888)",
   "license": "MIT",
-  "entry": "SKILL.md",
+  "entry": "skills/jarkos-motion-ui/SKILL.md",
   "install": {
     "cli": "python3 cli/jarkos-ui.py init --ai all --target ."
   },
-  "agents": ["claude-code", "cursor", "windsurf", "copilot", "gemini-cli"]
+  "agents": [
+    "claude-code",
+    "cursor",
+    "windsurf",
+    "copilot",
+    "gemini-cli"
+  ]
 }

@@ -1,0 +1,7 @@
+id,rule,keywords
+rtl-dir,Set dir and lang on html (dir rtl lang ar or ku for Kurdish) so the browser mirrors the page,rtl|arabic|kurdish|direction|lang
+rtl-logical,Use logical CSS properties (inline-start inline-end margin-inline padding-inline) instead of left and right,rtl|layout|margin|padding|direction|logical
+rtl-icons,Mirror directional icons only when their meaning changes (arrows for navigation); keep brand marks and clocks unmirrored,rtl|icons|arrows|direction
+rtl-numbers,Keep numerals and code LTR inside RTL text using dir ltr on those spans; use bidi isolation for mixed Latin text,rtl|numbers|bidi|mixed|code
+rtl-font,Use an Arabic-capable font stack such as Cairo and verify Kurdish letters before launch,rtl|font|arabic|kurdish|typography
+rtl-canvas,Canvas animations do not mirror automatically; mirror their origin or pointer math when the layout is RTL,rtl|canvas|motion|mirror

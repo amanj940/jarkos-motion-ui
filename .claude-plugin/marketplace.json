@@ -1,0 +1,21 @@
+{
+  "name": "jarkos-motion-ui",
+  "owner": { "name": "Amanj Kozer (JARKOS 888)" },
+  "metadata": {
+    "description": "Motion UI design intelligence: 7 canvas themes, searchable design data, RTL-aware layouts for Arabic and Kurdish.",
+    "version": "1.1.0"
+  },
+  "plugins": [
+    {
+      "name": "jarkos-motion-ui",
+      "source": "./",
+      "description": "Design intelligence and canvas motion themes for animated, RTL-aware interfaces. Includes a BM25 search over styles, palettes, typography, motion, RTL rules and anti-patterns.",
+      "version": "1.1.0",
+      "author": { "name": "Amanj Kozer (JARKOS 888)" },
+      "license": "MIT",
+      "keywords": ["ui", "motion", "canvas", "glassmorphism", "rtl", "arabic", "kurdish", "design-system"],
+      "category": "design",
+      "strict": false
+    }
+  ]
+}

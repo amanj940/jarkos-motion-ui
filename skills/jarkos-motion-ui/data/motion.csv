@@ -1,0 +1,8 @@
+id,theme,motion,intensity,reduced_motion,keywords
+waves-motion,waves,Sine waves with layered silk ribbons that lift toward the pointer,low,Engine runs at about 0.27x speed and the canvas stays visible,organic|fluid|wave|silk|calm|ocean|music
+hud-motion,hud,PCB telemetry pulses on an orthogonal grid with rotating radar arcs and a laser scanline,high,Engine runs at about 0.27x speed and the canvas stays visible,radar|telemetry|scanline|tactical|cyber|dashboard
+glass-motion,glass,Luminous liquid orbs drift behind frosted cards and a halo follows the pointer,medium,Engine runs at about 0.27x speed and the canvas stays visible,glass|orb|frosted|halo|premium|fintech
+core3d-motion,core3d,Rotating 3D geodesic wireframe with a perspective floor grid and a glowing core,medium,Engine runs at about 0.27x speed and the canvas stays visible,geodesic|3d|wireframe|core|rotation|hardware
+neural-motion,neural,Drifting nodes linked by proximity that connect to the pointer,high,Engine runs at about 0.27x speed and the canvas stays visible,neural|nodes|network|graph|ai|agent
+nebula-motion,nebula,Parallax starfield in three depth layers,low,Engine runs at about 0.27x speed and the canvas stays visible,stars|parallax|space|nebula|cosmic
+holo-motion,holo,Falling binary columns at varied speeds,medium,Engine runs at about 0.27x speed and the canvas stays visible,matrix|binary|rain|hacker|logs|stream

@@ -1,0 +1,5 @@
+id,heading_font,body_font,mood,rtl_support,keywords,best_for,notes
+classic-arabic,Cairo,Cairo,warm editorial,yes,arabic|luxury|editorial|waves|premium|elegant|kurdish,Arabic editorial sites and premium brands,Cairo covers Arabic script; verify Kurdish letters ڕ ڵ ۆ ێ render before shipping Sorani content
+tech-mono,JetBrains Mono,Cairo,technical precise,yes for body text; keep code and labels LTR,hud|telemetry|code|terminal|dashboard|monitoring|devops|logs|cyber,dashboards with Arabic copy and technical labels,Use the mono face only for numbers and system labels; Arabic body text stays in Cairo
+modern-sans,Cairo,Cairo,neutral modern,yes,saas|product|fintech|glass|minimal|apple|translucent|modern,product pages and SaaS landing pages,Single family keeps line height and weight consistent across RTL and LTR
+rounded-friendly,Cairo,Cairo,soft and approachable,yes,wellness|soft|music|lifestyle|organic|consumer,consumer and lifestyle apps,Use medium weights for body copy so Arabic stays readable on dark surfaces

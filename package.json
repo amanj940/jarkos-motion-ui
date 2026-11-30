@@ -31,8 +31,9 @@
     "cli/",
     "engines/",
     "themes/",
+    "skills/",
     "catalog.json",
-    "SKILL.md",
+    ".claude-plugin/",
     "LICENSE",
     "README.md"
   ],

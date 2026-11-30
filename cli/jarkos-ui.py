@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
 """
-JARKOS Motion UI - CLI & AI Design System Injector (v1.1.0)
+JARKOS Motion UI — CLI (v1.1.0)
+Commands: list, init (with --ai), search, generate.
 Author: Amanj Kozer (JARKOS 888) — MIT License
 """
-import argparse, json, os, re, shutil, sys
+import argparse, importlib.util, json, os, shutil, sys
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATALOG_PATH = os.path.join(ROOT_DIR, "catalog.json")
 THEMES_DIR = os.path.join(ROOT_DIR, "themes")
 ENGINE_PATH = os.path.join(ROOT_DIR, "engines", "jarkos-motion.js")
-SKILL_PATH = os.path.join(ROOT_DIR, "SKILL.md")
+SKILL_DIR = os.path.join(ROOT_DIR, "skills", "jarkos-motion-ui")
+SKILL_PATH = os.path.join(SKILL_DIR, "SKILL.md")
+SEARCH_PATH = os.path.join(SKILL_DIR, "scripts", "search.py")
 
 MARK_START = "<!-- jarkos-motion-ui:start -->"
 MARK_END = "<!-- jarkos-motion-ui:end -->"
 
-# Where each AI coding agent looks for project instructions / skills.
+# Where each agent reads project instructions. Only Claude Code gets the full bundle
+# (SKILL.md + scripts + data), because it is the one that runs the search script.
 AI_TARGETS = {
     "claude":   ".claude/skills/jarkos-motion-ui/SKILL.md",
     "cursor":   ".cursor/rules/jarkos-motion-ui.mdc",
@@ -22,6 +26,13 @@ AI_TARGETS = {
     "copilot":  ".github/copilot-instructions.md",
     "gemini":   "GEMINI.md",
 }
+
+
+def load_search_module():
+    spec = importlib.util.spec_from_file_location("jarkos_search", SEARCH_PATH)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
 
 
 def load_catalog():
@@ -38,6 +49,29 @@ def cmd_list(args):
     for s in data["styles"]:
         print(f"  • [{s['id']:<7}] {s['name']:<16} | {s['category']:<20} | Accent: {s['accent']}")
         print(f"              {s['description']}\n")
+
+
+def cmd_search(args):
+    mod = load_search_module()
+    argv = [args.query, "-n", str(args.n)]
+    if args.domain:
+        argv += ["--domain", args.domain]
+    if args.json:
+        argv.append("--json")
+    mod.main(argv)
+
+
+def cmd_generate(args):
+    mod = load_search_module()
+    ds = mod.design_system(args.prompt, rtl=args.rtl, style_id=args.style)
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "MASTER.md"), "w", encoding="utf-8") as f:
+        f.write(mod.render_master(ds))
+    with open(os.path.join(args.out, "tokens.css"), "w", encoding="utf-8") as f:
+        f.write(mod.render_tokens(ds))
+    print(f"🎯 Theme selected: {ds['style']['id']} ({ds['style']['name']})")
+    print(f"📄 {os.path.join(args.out, 'MASTER.md')}")
+    print(f"🎨 {os.path.join(args.out, 'tokens.css')}")
 
 
 def skill_body():
@@ -57,24 +91,31 @@ def skill_description():
     return "JARKOS Motion UI design system"
 
 
+def install_claude_bundle(target):
+    """Copy SKILL.md, scripts/ and data/ so Claude Code can run search.py in this project."""
+    dest = os.path.join(target, AI_TARGETS["claude"]).rsplit("/SKILL.md", 1)[0]
+    os.makedirs(dest, exist_ok=True)
+    shutil.copy2(SKILL_PATH, os.path.join(dest, "SKILL.md"))
+    for sub in ("scripts", "data"):
+        shutil.copytree(os.path.join(SKILL_DIR, sub), os.path.join(dest, sub), dirs_exist_ok=True)
+    return dest
+
+
 def write_ai_file(kind, rel_path, target):
     dest = os.path.join(target, rel_path)
     os.makedirs(os.path.dirname(dest), exist_ok=True)
 
     if kind == "cursor":
-        content = (
-            "---\n"
-            f"description: {skill_description()}\n"
-            "globs:\n"
-            "alwaysApply: false\n"
-            "---\n\n"
-            + skill_body()
-        )
+        content = ("---\n"
+                   f"description: {skill_description()}\n"
+                   "globs:\n"
+                   "alwaysApply: false\n"
+                   "---\n\n" + skill_body())
         with open(dest, "w", encoding="utf-8") as f:
             f.write(content)
         return dest
 
-    if kind in ("claude", "windsurf"):
+    if kind == "windsurf":
         shutil.copy2(SKILL_PATH, dest)
         return dest
 
@@ -99,8 +140,12 @@ def install_ai(ai_arg, target):
         print(f"❌ Unknown agent(s): {', '.join(unknown)}. Choose from: {', '.join(AI_TARGETS)} or 'all'.")
         sys.exit(1)
     for kind in kinds:
-        path = write_ai_file(kind, AI_TARGETS[kind], target)
-        print(f"🤖 {kind:<9} → {os.path.relpath(path, target)}")
+        if kind == "claude":
+            folder = install_claude_bundle(target)
+            print(f"🤖 claude    → {os.path.relpath(folder, target)}/ (SKILL.md + scripts + data)")
+        else:
+            path = write_ai_file(kind, AI_TARGETS[kind], target)
+            print(f"🤖 {kind:<9} → {os.path.relpath(path, target)}")
 
 
 def cmd_init(args):
@@ -133,107 +178,6 @@ def cmd_init(args):
         install_ai(args.ai, target)
 
 
-DATA_DIR = os.path.join(ROOT_DIR, "data")
-
-
-def load_data(name):
-    with open(os.path.join(DATA_DIR, name), encoding="utf-8") as f:
-        return json.load(f)
-
-
-def pick_theme(prompt, intents, fallback):
-    """Score each theme by how many of its intent keywords appear as whole words in the brief."""
-    text = prompt.lower()
-    scores = {
-        t: [k for k in kws if re.search(r"(?<![\w-])" + re.escape(k) + r"(?![\w-])", text)]
-        for t, kws in intents.items()
-    }
-    best = max(scores, key=lambda t: len(scores[t]))
-    if not scores[best]:
-        return fallback, []
-    return best, scores[best]
-
-
-def build_master(prompt, theme, matched, rtl, style_info, palette, motion, rules, anti):
-    dir_attr = 'dir="rtl" lang="ar"' if rtl else 'dir="ltr" lang="en"'
-    why = ", ".join(matched) if matched else "no keyword match, used fallback"
-    lines = [
-        "# MASTER.md — JARKOS Motion Design System",
-        "",
-        f"**Brief:** {prompt}",
-        f"**Direction:** {'RTL (Arabic/Kurdish)' if rtl else 'LTR'}",
-        "",
-        "## Chosen theme",
-        f"- Theme: `{theme}` ({style_info['name']}, {style_info['category']})",
-        f"- Matched keywords: {why}",
-        f"- Motion: {motion['motion']}",
-        f"- Intensity: {motion['intensity']}",
-        "",
-        "## HTML",
-        "```html",
-        f'<html {dir_attr} data-jk-theme="{theme}">',
-        '<link rel="stylesheet" href="./jarkos-ui/jarkos-ui.css">',
-        '<script src="./jarkos-ui/jarkos-motion.js" defer></script>',
-        "```",
-        "",
-        "## Palette",
-        "| Token | Value |",
-        "|---|---|",
-    ]
-    for key, val in palette.items():
-        lines.append(f"| {key} | `{val}` |")
-    lines += ["", "## Global rules"]
-    lines += [f"- {r}" for r in rules]
-    if rtl:
-        lines += [
-            "- RTL: set `dir` on `<html>`, use logical CSS properties everywhere, and mirror icon direction only where meaning changes.",
-            "- Use an Arabic-capable font stack (e.g. Cairo) for body text.",
-        ]
-    lines += ["", "## Anti-patterns to avoid"]
-    lines += [f"- **{a['id']}:** {a['rule']}" for a in anti]
-    lines += ["", "_Generated by `jarkos-ui generate`. Tokens are in `tokens.css`._", ""]
-    return "\n".join(lines)
-
-
-def build_tokens(theme, palette):
-    body = "\n".join(f"  --jk-{k.replace('_', '-')}: {v};" for k, v in palette.items())
-    return (
-        "/* Generated by jarkos-ui generate — theme: " + theme + " */\n"
-        ":root {\n" + body + "\n}\n"
-    )
-
-
-def cmd_generate(args):
-    intents = load_data("intents.json")
-    palettes = load_data("palettes.json")["palettes"]
-    motion_all = load_data("motion_rules.json")
-    anti = load_data("anti_patterns.json")["anti_patterns"]
-    catalog = {s["id"]: s for s in load_catalog()["styles"]}
-
-    theme, matched = (args.style, []) if args.style else pick_theme(args.prompt, intents["intents"], intents["fallback"])
-    if theme not in catalog:
-        print(f"❌ Unknown style '{theme}'. Run 'list' to see available styles.")
-        sys.exit(1)
-
-    master = build_master(
-        args.prompt, theme, matched, args.rtl,
-        catalog[theme], palettes[theme], motion_all["themes"][theme],
-        motion_all["global_rules"], anti,
-    )
-    out_dir = os.path.abspath(args.out)
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "MASTER.md"), "w", encoding="utf-8") as f:
-        f.write(master)
-    with open(os.path.join(out_dir, "tokens.css"), "w", encoding="utf-8") as f:
-        f.write(build_tokens(theme, palettes[theme]))
-
-    print(f"🎯 Theme selected: {theme} ({catalog[theme]['name']})")
-    if matched:
-        print(f"   matched: {', '.join(matched)}")
-    print(f"📄 {os.path.join(args.out, 'MASTER.md')}")
-    print(f"🎨 {os.path.join(args.out, 'tokens.css')}")
-
-
 def main():
     parser = argparse.ArgumentParser(description="JARKOS Motion UI CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -242,13 +186,17 @@ def main():
     p_list.add_argument("--json", action="store_true", help="Output as JSON for AI Agents")
     p_list.set_defaults(func=cmd_list)
 
+    p_search = sub.add_parser("search", help="BM25 search over the design-intelligence data")
+    p_search.add_argument("query", help='e.g. "radar dashboard" or "arabic rtl layout"')
+    p_search.add_argument("--domain", choices=["styles", "palettes", "typography", "motion", "rtl", "rules", "anti_patterns"])
+    p_search.add_argument("-n", type=int, default=3)
+    p_search.add_argument("--json", action="store_true")
+    p_search.set_defaults(func=cmd_search)
+
     p_init = sub.add_parser("init", help="Install JARKOS Motion UI into a project")
     p_init.add_argument("--theme", default="all", help="Theme ID (waves, hud, glass, core3d, neural, nebula, holo, or all)")
     p_init.add_argument("--target", default=".", help="Target project directory")
-    p_init.add_argument(
-        "--ai",
-        help="Also install agent instructions: claude, cursor, windsurf, copilot, gemini (comma-separated) or 'all'",
-    )
+    p_init.add_argument("--ai", help="Also install agent instructions: claude, cursor, windsurf, copilot, gemini (comma-separated) or 'all'")
     p_init.set_defaults(func=cmd_init)
 
     p_gen = sub.add_parser("generate", help="Generate MASTER.md and tokens.css for a design brief")

@@ -1,0 +1,10 @@
+id,rule,keywords
+anim-props,Animate only transform and opacity on cards; avoid animating layout properties,performance|animation|transform|opacity|smooth
+reduced-motion,Respect prefers-reduced-motion by slowing the canvas rather than hiding it,accessibility|motion|reduced|a11y|canvas
+canvas-layer,The canvas is a fixed overlay by default (z-index 5 screen blend); for background-only layouts place it below sections,canvas|layering|z-index|background|overlay
+contrast,Keep body text on surfaces with clear contrast so screen-blended canvas light never washes out copy,contrast|readability|text|accessibility|glass
+bounded-nodes,Keep particle and node counts under about 100 to protect mobile frame rate,performance|mobile|particles|nodes|canvas
+pinned-cdn,Pin CDN URLs to a release tag or commit hash so a deploy cannot silently change the engine,cdn|release|pin|deploy|versioning
+no-malformed-urls,Do not build external URLs by concatenating a scheme that already contains ://,urls|links|fonts|social|href
+defer-init,Load the engine with defer or initialize after DOMContentLoaded; do not reference the canvas from an inline script placed before it,script|defer|init|canvas|race
+no-hidden-theme,Never hide the active theme layer to satisfy a single accessibility setting; switch to a calmer variant instead,theme|accessibility|hide|variant

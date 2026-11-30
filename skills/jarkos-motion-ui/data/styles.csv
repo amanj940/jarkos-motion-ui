@@ -1,0 +1,8 @@
+id,name,category,keywords,best_for,radius,accent
+waves,Golden Silk Waves,luxury editorial,organic|fluid|calm|wellness|music|ocean|silk|soft|elegant|luxury|premium|editorial,lifestyle brands|premium services|music|wellness|editorial landing pages,18px,#e8b85c
+hud,Cyber HUD,tactical sci-fi,cyber|telemetry|dashboard|monitoring|sci-fi|security|devops|terminal|radar|tactical|gaming|logs,monitoring dashboards|security tools|devops consoles|gaming,0px chamfered,#f59e0b
+glass,Liquid Glass,spatial frosted glass,glass|frosted|glassmorphism|apple|fintech|premium|saas|product|minimal|visionos|translucent,fintech|product marketing|premium SaaS|consumer apps,28px,#38bdf8
+core3d,3D Core,tactile spatial,3d|spatial|wireframe|geometry|hardware|architecture|engineering|tactile|product|physical,hardware products|engineering tools|architecture|product showcases,12px with thick bottom edge,#eab308
+neural,Neural AI,synaptic network,ai|agent|llm|neural|network|machine learning|data|graph|automation|mcp|assistant|agents,AI products|agent platforms|data tools|automation dashboards,16px,#0ea5e9
+nebula,Cosmic Nebula,deep space gradient,space|cosmic|nebula|creative|portfolio|art|storytelling|entertainment|dreamy|gradient,creative portfolios|entertainment|storytelling|music releases,24px,#d946ef
+holo,Matrix Hologram,digital wireframe,matrix|hologram|hacker|crypto|web3|retro|stream|logs|cyber|binary,crypto|developer tools|retro brands|log viewers,2px dashed,#10b981
