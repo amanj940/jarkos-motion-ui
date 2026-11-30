@@ -1,6 +1,13 @@
-/* Theme 05: Neural AI (Autonomous Synaptic Network) */
+/* Theme 05: Neural AI — synaptic: neon top edge and double glow */
 [data-jk-theme="neural"] {
-  --jk-bg-base: #060d18; --jk-surface: rgba(10, 20, 38, 0.78); --jk-surface-hover: rgba(16, 32, 58, 0.94);
-  --jk-border: rgba(56, 189, 248, 0.24); --jk-accent: #38bdf8; --jk-accent-strong: #bae6fd;
-  --jk-accent-glow: rgba(56, 189, 248, 0.34); --jk-radius: 16px; --jk-blur: blur(14px);
+  --jk-bg-base: #040914;
+  --jk-surface: rgba(8, 18, 36, 0.84); --jk-surface-hover: rgba(12, 28, 54, 0.95);
+  --jk-border: rgba(56, 189, 248, 0.35);
+  --jk-accent: #0ea5e9; --jk-accent-strong: #7dd3fc;
+  --jk-accent-glow: rgba(14, 165, 233, 0.4);
+  --jk-radius: 16px; --jk-blur: blur(14px);
+}
+[data-jk-theme="neural"] .jk-card {
+  border-top: 2px solid var(--jk-accent-strong);
+  box-shadow: 0 0 25px rgba(14, 165, 233, 0.14), inset 0 0 20px rgba(14, 165, 233, 0.09);
 }

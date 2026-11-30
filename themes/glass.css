@@ -1,6 +1,13 @@
-/* Theme 03: Liquid Glass (Apple-Inspired Frosted Orbs) */
+/* Theme 03: Liquid Glass — VisionOS-style: large radius, strong frosted blur, top highlight */
 [data-jk-theme="glass"] {
-  --jk-bg-base: #070b14; --jk-surface: rgba(255, 255, 255, 0.05); --jk-surface-hover: rgba(255, 255, 255, 0.09);
-  --jk-border: rgba(255, 255, 255, 0.15); --jk-accent: #38bdf8; --jk-accent-strong: #7dd3fc;
-  --jk-accent-glow: rgba(56, 189, 248, 0.3); --jk-radius: 22px; --jk-blur: blur(24px);
+  --jk-bg-base: #060a12;
+  --jk-surface: rgba(255, 255, 255, 0.06);
+  --jk-surface-hover: rgba(255, 255, 255, 0.11);
+  --jk-border: rgba(255, 255, 255, 0.22);
+  --jk-accent: #38bdf8; --jk-accent-strong: #bae6fd;
+  --jk-accent-glow: rgba(56, 189, 248, 0.32);
+  --jk-radius: 28px; --jk-blur: blur(32px) saturate(160%);
+}
+[data-jk-theme="glass"] .jk-card {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.35), inset 0 -1px 1px rgba(255, 255, 255, 0.08);
 }

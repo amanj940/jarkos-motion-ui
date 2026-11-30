@@ -1,6 +1,21 @@
-/* Theme 06: Cosmic Nebula (Deep Space Parallax) */
+/* Theme 06: Cosmic Nebula — iridescent gradient border on a deep-space fill */
 [data-jk-theme="nebula"] {
-  --jk-bg-base: #090512; --jk-surface: rgba(24, 12, 42, 0.74); --jk-surface-hover: rgba(36, 18, 62, 0.92);
-  --jk-border: rgba(232, 121, 249, 0.26); --jk-accent: #e879f9; --jk-accent-strong: #f5d0fe;
-  --jk-accent-glow: rgba(232, 121, 249, 0.35); --jk-radius: 18px; --jk-blur: blur(18px);
+  --jk-bg-base: #080410;
+  --jk-surface: rgba(20, 10, 36, 0.82); --jk-surface-hover: rgba(30, 15, 54, 0.94);
+  --jk-border: rgba(232, 121, 249, 0.4);
+  --jk-accent: #d946ef; --jk-accent-strong: #f5d0fe;
+  --jk-accent-glow: rgba(217, 70, 239, 0.38);
+  --jk-radius: 24px; --jk-blur: blur(20px);
+}
+[data-jk-theme="nebula"] .jk-card {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(rgba(18, 9, 32, 0.88), rgba(18, 9, 32, 0.88)) padding-box,
+    linear-gradient(135deg, #e879f9, #38bdf8) border-box;
+}
+[data-jk-theme="nebula"] .jk-card:hover {
+  border-color: transparent;
+  background:
+    linear-gradient(rgba(30, 15, 54, 0.94), rgba(30, 15, 54, 0.94)) padding-box,
+    linear-gradient(135deg, #e879f9, #38bdf8) border-box;
 }

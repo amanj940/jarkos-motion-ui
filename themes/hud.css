@@ -1,8 +1,16 @@
-/* Theme 02: Cyber HUD (Sci-Fi Telemetry) */
+/* Theme 02: Cyber HUD — tactical: chamfered corners, scanlines, hard edges */
 [data-jk-theme="hud"] {
-  --jk-bg-base: #04080d; --jk-surface: rgba(8, 18, 28, 0.86); --jk-surface-hover: rgba(14, 30, 44, 0.96);
-  --jk-border: rgba(245, 158, 11, 0.28); --jk-accent: #f59e0b; --jk-accent-strong: #fbbf24;
-  --jk-accent-glow: rgba(245, 158, 11, 0.32); --jk-radius: 4px; --jk-blur: blur(6px);
+  --jk-bg-base: #03060a;
+  --jk-surface: repeating-linear-gradient(0deg, rgba(245, 158, 11, 0.035) 0px, rgba(245, 158, 11, 0.035) 1px, transparent 1px, transparent 4px), rgba(8, 16, 26, 0.92);
+  --jk-surface-hover: rgba(16, 28, 42, 0.98);
+  --jk-border: rgba(245, 158, 11, 0.5);
+  --jk-accent: #f59e0b; --jk-accent-strong: #fbbf24;
+  --jk-accent-glow: rgba(245, 158, 11, 0.35);
+  --jk-radius: 0px; --jk-blur: blur(4px);
+}
+[data-jk-theme="hud"] .jk-card {
+  clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+  border-inline-start: 4px solid var(--jk-accent);
 }
 [data-jk-theme="hud"] .jk-card::after {
   content: ""; position: absolute; top: 0; inset-inline-end: 0; width: 14px; height: 14px;

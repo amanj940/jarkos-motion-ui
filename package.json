@@ -1,6 +1,6 @@
 {
   "name": "jarkos-motion-ui",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Modular 7-theme canvas motion & glassmorphism UI engine with zero dependencies, AI-agent skill installer, and RTL/LTR-aware components.",
   "author": "Amanj Kozer (JARKOS 888)",
   "license": "MIT",

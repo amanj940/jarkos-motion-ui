@@ -1,6 +1,13 @@
-/* Theme 07: Matrix Hologram (Emerald Data Stream) */
+/* Theme 07: Matrix Hologram — transparent wireframe projection, dashed frame, inner glow */
 [data-jk-theme="holo"] {
-  --jk-bg-base: #030e0b; --jk-surface: rgba(5, 22, 18, 0.85); --jk-surface-hover: rgba(9, 36, 29, 0.96);
-  --jk-border: rgba(16, 185, 129, 0.34); --jk-accent: #10b981; --jk-accent-strong: #6ee7b7;
-  --jk-accent-glow: rgba(16, 185, 129, 0.35); --jk-radius: 8px; --jk-blur: blur(8px);
+  --jk-bg-base: #020a08;
+  --jk-surface: rgba(4, 24, 18, 0.35); --jk-surface-hover: rgba(6, 38, 28, 0.55);
+  --jk-border: rgba(16, 185, 129, 0.6);
+  --jk-accent: #10b981; --jk-accent-strong: #6ee7b7;
+  --jk-accent-glow: rgba(16, 185, 129, 0.42);
+  --jk-radius: 2px; --jk-blur: blur(4px);
+}
+[data-jk-theme="holo"] .jk-card {
+  border: 1px dashed rgba(16, 185, 129, 0.65);
+  box-shadow: inset 0 0 30px rgba(16, 185, 129, 0.14);
 }

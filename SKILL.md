@@ -1,7 +1,7 @@
 ---
 name: jarkos-motion-ui
 description: Interactive 7-engine canvas motion & dark glassmorphic design system with RTL/LTR-aware logical CSS by Amanj Kozer (JARKOS 888).
-version: 1.0.0
+version: 1.1.0
 ---
 
 # JARKOS Motion UI — AI Agent Skill

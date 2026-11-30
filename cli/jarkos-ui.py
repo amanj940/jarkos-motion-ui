@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-JARKOS Motion UI - CLI & AI Design System Injector (v1.0.0)
+JARKOS Motion UI - CLI & AI Design System Injector (v1.1.0)
 Author: Amanj Kozer (JARKOS 888) — MIT License
 """
 import argparse, json, os, re, shutil, sys
