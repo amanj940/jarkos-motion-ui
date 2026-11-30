@@ -92,12 +92,39 @@
   }
 
   function drawHud() {
-    ctx.strokeStyle = 'rgba(245, 158, 11, 0.13)';
+    // شبكة تكتيكية مع نقاط تقاطع
+    ctx.strokeStyle = 'rgba(245, 158, 11, 0.12)';
     ctx.lineWidth = 1;
-    for (let x = 0; x < w; x += 90) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-    for (let i = 0; i < 14; i++) {
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.48)';
-      ctx.fillRect((i * 137) % w, (t * 50 + i * 85) % h, 3, 14);
+    const step = 80;
+    for (let x = 0; x < w; x += step) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += step) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    // رادار مسح مركزي دوّار
+    const cx = w * (0.5 + (mx - 0.5) * 0.15), cy = h * (0.45 + (my - 0.5) * 0.15);
+    const maxR = Math.min(w, h) * 0.36;
+    for (let r = 80; r <= maxR; r += 85) {
+      ctx.strokeStyle = 'rgba(245, 158, 11, 0.18)';
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(251, 191, 36, 0.55)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.lineTo(cx + Math.cos(t * 1.4) * maxR, cy + Math.sin(t * 1.4) * maxR);
+    ctx.stroke();
+
+    // شعاع مسح أفقي (Scanline)
+    const scanY = (t * 85) % h;
+    const grad = ctx.createLinearGradient(0, scanY - 30, 0, scanY + 5);
+    grad.addColorStop(0, 'transparent');
+    grad.addColorStop(1, 'rgba(245, 158, 11, 0.22)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, scanY - 30, w, 35);
+
+    // نبضات بيانات صاعدة
+    for (let i = 0; i < 16; i++) {
+      ctx.fillStyle = 'rgba(251, 191, 36, 0.5)';
+      ctx.fillRect((i * 137) % w, (t * 60 + i * 85) % h, 3, 14);
     }
   }
 

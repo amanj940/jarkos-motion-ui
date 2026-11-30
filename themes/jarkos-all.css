@@ -139,3 +139,9 @@ body { background: transparent !important; position: relative; }
   --jk-accent-glow: rgba(16, 185, 129, 0.35); --jk-radius: 8px; --jk-blur: blur(8px);
 }
 
+
+
+/* JARKOS Platform Bridge: Transparent layers & live variable sync */
+:root { --gold: var(--jk-accent) !important; --gold-strong: var(--jk-accent-strong) !important; --bg-card: var(--jk-surface) !important; }
+header, section, main, footer { background: transparent !important; position: relative; z-index: 1; }
+nav { position: sticky; z-index: 50; }
