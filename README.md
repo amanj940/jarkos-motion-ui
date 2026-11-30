@@ -2,7 +2,7 @@
 
 A zero-dependency motion and glassmorphism UI engine: 7 canvas-physics themes, an AI-agent skill installer, and a design-brief generator. Built for dark dashboards, portfolios, and landing pages, with first-class Arabic and Kurdish (RTL) support.
 
-**[▶ Live gallery](https://amanj940.github.io/jarkos-motion-ui/docs/)** · MIT License · by [Amanj Kozer (JARKOS 888)](https://github.com/amanj940), Erbil
+**[▶ Live gallery](https://amanj940.github.io/jarkos-motion-ui/)** · MIT License · by [Amanj Kozer (JARKOS 888)](https://github.com/amanj940), Erbil
 
 ![Waves](docs/screenshots/waves.png)
 ![Cyber HUD](docs/screenshots/hud.png)
@@ -83,7 +83,7 @@ Direction-sensitive parts of the CSS (such as the HUD corner accents) use logica
 - `themes/`: CSS per theme; `jarkos-all.css` bundles all of them.
 - `cli/jarkos-ui.py`: installer and generator.
 - `data/`: intents, palettes, motion rules, and anti-patterns used by `generate`.
-- `docs/index.html`: the live gallery, which loads the engine with relative paths.
+- `index.html`: the live gallery (GitHub Pages root), which loads the engine with relative paths.
 
 Check syntax with `node --check engines/jarkos-motion.js` and `python3 -m py_compile cli/jarkos-ui.py`.
 
