@@ -56,15 +56,38 @@
   window.JarkosMotion.setMode(mode);
 
   function drawWaves() {
-    for (let i = 0; i < 14; i++) {
+    // هالة ضوئية علوية تتبع الماوس
+    const gx = w * (0.3 + mx * 0.4), gy = h * (0.1 + my * 0.2);
+    const glow = ctx.createRadialGradient(gx, gy, 10, gx, gy, w * 0.55);
+    glow.addColorStop(0, 'rgba(232, 184, 92, 0.22)');
+    glow.addColorStop(0.5, 'rgba(56, 189, 248, 0.06)');
+    glow.addColorStop(1, 'transparent');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    // 18 موجة حريرية متداخلة مع عمق
+    for (let i = 0; i < 18; i++) {
       ctx.beginPath();
-      ctx.strokeStyle = i % 3 === 0 ? 'rgba(56, 189, 248, 0.16)' : 'rgba(232, 184, 92, 0.22)';
-      ctx.lineWidth = 1.2;
-      for (let x = 0; x <= w; x += 20) {
-        const y = h * (0.45 + my * 0.25) + Math.sin(x * 0.004 + t + i * 0.35 + mx * 2) * 52 + (i - 7) * 14;
+      const isCyan = i % 4 === 0;
+      ctx.strokeStyle = isCyan ? 'rgba(56, 189, 248, 0.24)' : `rgba(232, 184, 92, ${0.14 + (i % 5) * 0.05})`;
+      ctx.lineWidth = i % 3 === 0 ? 1.8 : 1.1;
+      for (let x = 0; x <= w; x += 16) {
+        const wave1 = Math.sin(x * 0.0035 + t + i * 0.32 + mx * 2.5) * 65;
+        const wave2 = Math.cos(x * 0.0018 - t * 0.8 + i * 0.2) * 35;
+        const y = h * (0.42 + my * 0.22) + wave1 + wave2 + (i - 9) * 15;
         x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       }
       ctx.stroke();
+    }
+
+    // جزيئات ضوئية ذهبية عائمة
+    for (let p = 0; p < 28; p++) {
+      const px = ((p * 97 + t * 22 + mx * 80) % w + w) % w;
+      const py = ((p * 61 + Math.sin(t + p) * 35 + my * 50) % h + h) % h;
+      ctx.fillStyle = 'rgba(245, 202, 115, 0.55)';
+      ctx.beginPath();
+      ctx.arc(px, py, (p % 2) + 1.2, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
 
