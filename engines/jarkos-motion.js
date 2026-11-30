@@ -129,34 +129,49 @@
   }
 
   function drawGlass() {
-    for (let i = 0; i < 20; i++) {
-      const x = (Math.sin(t * 0.4 + i) * 0.4 + 0.5) * w;
-      const y = (Math.cos(t * 0.3 + i * 1.3) * 0.4 + 0.5) * h;
-      const r = 24 + (i % 5) * 14;
-      const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-      g.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+    // كرات شفق سائل كبيرة متداخلة (Aurora Orbs)
+    const orbs = [
+      { x: 0.25 + Math.sin(t * 0.5) * 0.15 + (mx - 0.5) * 0.1, y: 0.3 + Math.cos(t * 0.4) * 0.12, r: 0.38, c1: 'rgba(56, 189, 248, 0.26)', c2: 'rgba(14, 165, 233, 0.05)' },
+      { x: 0.75 + Math.cos(t * 0.45) * 0.15 - (mx - 0.5) * 0.1, y: 0.55 + Math.sin(t * 0.35) * 0.15, r: 0.42, c1: 'rgba(232, 184, 92, 0.22)', c2: 'rgba(245, 158, 11, 0.04)' },
+      { x: 0.5 + Math.sin(t * 0.3) * 0.2, y: 0.2 + Math.cos(t * 0.5) * 0.1, r: 0.32, c1: 'rgba(125, 211, 252, 0.18)', c2: 'transparent' }
+    ];
+    orbs.forEach(o => {
+      const gx = o.x * w, gy = o.y * h, rad = Math.max(w, h) * o.r;
+      const g = ctx.createRadialGradient(gx, gy, 10, gx, gy, rad);
+      g.addColorStop(0, o.c1);
+      g.addColorStop(0.6, o.c2);
       g.addColorStop(1, 'transparent');
       ctx.fillStyle = g;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-    }
+      ctx.beginPath(); ctx.arc(gx, gy, rad, 0, Math.PI * 2); ctx.fill();
+    });
   }
 
   function drawCore3D() {
-    ctx.strokeStyle = 'rgba(234, 179, 8, 0.09)';
+    // شبكة منظور ثلاثية الأبعاد
+    ctx.strokeStyle = 'rgba(234, 179, 8, 0.11)';
+    ctx.lineWidth = 1;
     for (let x = -h; x < w + h; x += 64) {
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x - h * 0.6, h); ctx.stroke();
       ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + h * 0.6, h); ctx.stroke();
     }
-    ctx.strokeStyle = 'rgba(253, 224, 71, 0.45)';
-    ctx.lineWidth = 1.4;
-    for (let k = 0; k < 3; k++) {
-      ctx.beginPath();
-      ctx.ellipse(w * 0.5, h * 0.5, 72, 30, t + k * 1.05 + mx, 0, Math.PI * 2);
-      ctx.stroke();
-    }
+
+    // مكعب ثلاثي الأبعاد حقيقي يدور في الفضاء
+    const cx = w * (0.5 + (mx - 0.5) * 0.12), cy = h * (0.46 + (my - 0.5) * 0.12);
+    const size = Math.min(w, h) * 0.16;
+    const ax = t * 0.8 + my * 2, ay = t * 1.1 + mx * 2;
+    const pts = [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].map(([x,y,z]) => {
+      let y1 = y * Math.cos(ax) - z * Math.sin(ax), z1 = y * Math.sin(ax) + z * Math.cos(ax);
+      let x2 = x * Math.cos(ay) + z1 * Math.sin(ay), z2 = -x * Math.sin(ay) + z1 * Math.cos(ay);
+      const scale = 3.2 / (3.2 + z2);
+      return [cx + x2 * size * scale, cy + y1 * size * scale];
+    });
+    const edges = [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];
+    ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
+    ctx.lineWidth = 1.6;
+    edges.forEach(([a, b]) => {
+      ctx.beginPath(); ctx.moveTo(pts[a][0], pts[a][1]); ctx.lineTo(pts[b][0], pts[b][1]); ctx.stroke();
+    });
   }
-
-
 
   const nodes = Array.from({ length: 34 }, (_, i) => ({
     x: ((i * 97) % 1000) / 1000, y: ((i * 53) % 1000) / 1000,
