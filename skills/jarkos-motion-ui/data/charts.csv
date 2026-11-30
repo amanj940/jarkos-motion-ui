@@ -1,0 +1,9 @@
+id,name,keywords,best_for,avoid
+line,Line chart,line|trend|time|series|growth|forecast|history,trends over time,more than 6 series
+bar,Bar chart,bar|compare|categories|ranking|versus,comparing categories,continuous time data
+donut,Donut chart,donut|share|proportion|percent|split,part to whole with 2 to 5 parts,more than 6 slices
+heatmap,Heatmap,heatmap|density|activity|matrix|grid|hours,activity across days and hours,small datasets
+radar,Radar chart,radar|multi axis|profile|score|skills,comparing profiles across several axes,more than 6 axes
+gauge,Gauge,gauge|meter|progress|kpi|health|target,one metric measured against a target,comparing many metrics
+sparkline,Sparkline,sparkline|inline|mini|trend|table,an inline trend inside a table or card,detailed reading
+network,Network graph,network|graph|nodes|links|agents|mcp|relationships,relationships between agents or services,more than about 100 nodes on mobile

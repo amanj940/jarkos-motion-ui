@@ -1,0 +1,15 @@
+id,product_keywords,preferred_style,rationale,pair_avoid
+r-saas,saas|dashboard|product|analytics|platform,bento-grid|glass,modular overview with clear hierarchy for data-heavy products,generic purple gradients
+r-fintech,fintech|bank|banking|payments|finance|wallet|trust,glass|minimal-swiss,premium trust with calm hierarchy and restrained color,banking-gradient
+r-portfolio,portfolio|creative|artist|designer|photographer|personal,nebula|minimal-swiss,expressive personal brand with room for the work,too many competing animations
+r-agency,agency|studio|brand|marketing|campaign,brutalism|aurora-gradient,bold statement that stands out in a crowded market,low contrast body text
+r-ai,ai|agent|agents|llm|assistant|mcp|automation|machine learning,neural|aurora-gradient,signals intelligence and connected systems,hiding status behind motion
+r-devtools,devops|terminal|monitoring|logs|security|observability,hud|holo|oled-dark,operational clarity under load,decorative motion over data
+r-wellness,wellness|meditation|health|calm|yoga|mindfulness,waves|neumorphism,calm organic rhythm and soft contrast,saturated red alerts as decoration
+r-editorial,blog|magazine|news|journal|publication|newsletter,editorial-serif|minimal-swiss,long-form reading comfort,dense multi-column layouts on mobile
+r-education,education|kids|learning|course|tutorial|students,claymorphism|flat-design,friendly and playful with clear steps,dark low contrast text
+r-luxury,luxury|jewelry|jewellery|hotel|premium brand|watches,waves|editorial-serif,golden premium editorial restraint,loud gradients
+r-gaming,gaming|game|esports|arcade|tournament,retro-futurism|hud,energy and a strong identity,small text on busy backgrounds
+r-crypto,crypto|web3|blockchain|token|nft,holo|oled-dark,digital wireframe identity,promising returns with urgency patterns
+r-landing,landing|product page|launch|waitlist|signup,minimal-swiss|flat-design,clear message and generous whitespace,more than one primary call to action
+r-mobile-app,mobile app|ios|android|app screens,oled-dark|flat-design,battery friendly and focused content,hover only interactions

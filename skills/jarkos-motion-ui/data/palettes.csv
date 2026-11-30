@@ -6,3 +6,13 @@ core3d,#08090d,#11141d,#eab308,#fde047,#f59e0b
 neural,#040914,rgba(8;18;36;0.84),#0ea5e9,#7dd3fc,#a78bfa
 nebula,#080410,rgba(20;10;36;0.82),#d946ef,#f5d0fe,#8b5cf6
 holo,#020a08,rgba(4;24;18;0.35),#10b981,#6ee7b7,#22d3ee
+minimal-swiss,#ffffff,#f5f5f5,#111111,#333333,#ff3b30
+brutalism,#fff8e7,#ffffff,#ffdd00,#ff6b6b,#000000
+neumorphism,#e0e5ec,#e0e5ec,#6366f1,#818cf8,#94a3b8
+bento-grid,#f8fafc,#ffffff,#3b82f6,#60a5fa,#10b981
+claymorphism,#fff7ed,#ffffff,#f97316,#fb923c,#8b5cf6
+flat-design,#f0fdfa,#ffffff,#14b8a6,#2dd4bf,#f43f5e
+editorial-serif,#faf7f2,#ffffff,#b45309,#d97706,#1c1917
+oled-dark,#000000,#0a0a0a,#22c55e,#4ade80,#38bdf8
+aurora-gradient,#0b0a1f,rgba(30;20;60;0.6),#a855f7,#e879f9,#22d3ee
+retro-futurism,#120318,rgba(40;10;60;0.7),#ec4899,#f9a8d4,#22d3ee

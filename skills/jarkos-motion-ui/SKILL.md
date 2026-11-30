@@ -15,27 +15,32 @@ Use this skill when a user asks for a motion-driven or glass-style interface, or
 The data lives in `data/` next to this file. Run the search script from the skill folder:
 
 ```bash
-python3 scripts/search.py "<query>" [--domain styles|palettes|typography|motion|rtl|rules|anti_patterns] [-n 3] [--json]
+python3 scripts/search.py "<query>" [--domain styles|palettes|typography|motion|rtl|rules|anti_patterns|stacks|charts|ux|reasoning] [-n 3] [--json]
 ```
 
 Examples:
 - `python3 scripts/search.py "radar dashboard"` finds the best theme for telemetry screens.
 - `python3 scripts/search.py "arabic rtl layout" --domain rtl` returns the RTL rules.
 - `python3 scripts/search.py "banking gradient" --domain anti_patterns` returns what to avoid.
+- `python3 scripts/search.py "react" --domain stacks` returns framework guidance.
 
 Use `--json` when you need to read the results programmatically.
 
 ## Step 2: Generate a design system for the brief
 
 ```bash
-python3 scripts/search.py --design-system "<brief>" [--rtl] [--style <theme-id>] [--out design-system]
+python3 scripts/search.py --design-system "<brief>" [--rtl] [--style <style-id>] [--stack <stack-id>] [--out design-system]
 ```
 
-This writes `design-system/MASTER.md` (theme, motion, palette, typography, rules, and anti-patterns) and `design-system/tokens.css`. Read `MASTER.md` before writing any markup, and follow its rules. Pass `--rtl` for Arabic or Kurdish pages. Pass `--style` only when the user has already chosen a theme.
+This works in three stages. First it matches the product type against `reasoning.csv` (for example, "fintech" leads to `glass`), so the style follows the product rather than a single keyword. Then it picks a palette and typography that fit that style. Finally it writes `design-system/MASTER.md` (style, reason, motion if any, palette, typography, UX guidelines, rules, and anti-patterns) and `design-system/tokens.css`.
+
+Read `MASTER.md` before writing any markup, and follow its rules. Pass `--rtl` for Arabic or Kurdish pages. Pass `--style` only when the user has already chosen a style. Pass `--stack` for framework-specific guidance.
+
+Styles are either canvas-based (`engine: canvas`: waves, hud, glass, core3d, neural, nebula, holo) or CSS-only (`engine: css`: minimal-swiss, brutalism, neumorphism, bento-grid, claymorphism, flat-design, editorial-serif, oled-dark, aurora-gradient, retro-futurism). Only canvas styles load the motion engine, so do not add the engine script for a CSS-only style.
 
 ## Step 3: Build the page
 
-Add the engine and CSS to the HTML:
+For a canvas style, add the engine and CSS to the HTML:
 
 ```html
 <html dir="rtl" lang="ar" data-jk-theme="neural">
@@ -43,7 +48,9 @@ Add the engine and CSS to the HTML:
 <script src="./jarkos-ui/jarkos-motion.js" defer></script>
 ```
 
-Use `dir` and `lang` on `<html>`. Use `data-jk-theme` to choose one of: `waves`, `hud`, `glass`, `core3d`, `neural`, `nebula`, `holo`, or `auto`. Switch themes at runtime with `JarkosMotion.setMode(id)`, and change speed with `JarkosMotion.setSpeed(0..3)`.
+Use `dir` and `lang` on `<html>`. Use `data-jk-theme` with one of the seven canvas themes or `auto`. Switch themes at runtime with `JarkosMotion.setMode(id)`, and change speed with `JarkosMotion.setSpeed(0..3)`.
+
+For a CSS-only style, link `tokens.css` and style the page from its variables.
 
 ## Rules you must follow
 

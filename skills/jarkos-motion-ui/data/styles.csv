@@ -1,8 +1,18 @@
-id,name,category,keywords,best_for,radius,accent
-waves,Golden Silk Waves,luxury editorial,organic|fluid|calm|wellness|music|ocean|silk|soft|elegant|luxury|premium|editorial,lifestyle brands|premium services|music|wellness|editorial landing pages,18px,#e8b85c
-hud,Cyber HUD,tactical sci-fi,cyber|telemetry|dashboard|monitoring|sci-fi|security|devops|terminal|radar|tactical|gaming|logs,monitoring dashboards|security tools|devops consoles|gaming,0px chamfered,#f59e0b
-glass,Liquid Glass,spatial frosted glass,glass|frosted|glassmorphism|apple|fintech|premium|saas|product|minimal|visionos|translucent,fintech|product marketing|premium SaaS|consumer apps,28px,#38bdf8
-core3d,3D Core,tactile spatial,3d|spatial|wireframe|geometry|hardware|architecture|engineering|tactile|product|physical,hardware products|engineering tools|architecture|product showcases,12px with thick bottom edge,#eab308
-neural,Neural AI,synaptic network,ai|agent|llm|neural|network|machine learning|data|graph|automation|mcp|assistant|agents,AI products|agent platforms|data tools|automation dashboards,16px,#0ea5e9
-nebula,Cosmic Nebula,deep space gradient,space|cosmic|nebula|creative|portfolio|art|storytelling|entertainment|dreamy|gradient,creative portfolios|entertainment|storytelling|music releases,24px,#d946ef
-holo,Matrix Hologram,digital wireframe,matrix|hologram|hacker|crypto|web3|retro|stream|logs|cyber|binary,crypto|developer tools|retro brands|log viewers,2px dashed,#10b981
+id,name,category,keywords,best_for,radius,accent,engine
+waves,Golden Silk Waves,luxury editorial,organic|fluid|calm|wellness|music|ocean|silk|soft|elegant|luxury|premium|editorial,lifestyle brands|premium services|music|wellness|editorial landing pages,18px,#e8b85c,canvas
+hud,Cyber HUD,tactical sci-fi,cyber|telemetry|dashboard|monitoring|sci-fi|security|devops|terminal|radar|tactical|gaming|logs,monitoring dashboards|security tools|devops consoles|gaming,0px chamfered,#f59e0b,canvas
+glass,Liquid Glass,spatial frosted glass,glass|frosted|glassmorphism|apple|fintech|premium|saas|product|minimal|visionos|translucent,fintech|product marketing|premium SaaS|consumer apps,28px,#38bdf8,canvas
+core3d,3D Core,tactile spatial,3d|spatial|wireframe|geometry|hardware|architecture|engineering|tactile|product|physical,hardware products|engineering tools|architecture|product showcases,12px with thick bottom edge,#eab308,canvas
+neural,Neural AI,synaptic network,ai|agent|llm|neural|network|machine learning|data|graph|automation|mcp|assistant|agents,AI products|agent platforms|data tools|automation dashboards,16px,#0ea5e9,canvas
+nebula,Cosmic Nebula,deep space gradient,space|cosmic|nebula|creative|portfolio|art|storytelling|entertainment|dreamy|gradient,creative portfolios|entertainment|storytelling|music releases,24px,#d946ef,canvas
+holo,Matrix Hologram,digital wireframe,matrix|hologram|hacker|crypto|web3|retro|stream|logs|cyber|binary,crypto|developer tools|retro brands|log viewers,2px dashed,#10b981,canvas
+minimal-swiss,Swiss Minimal,minimal grid,minimal|swiss|clean|grid|typography|whitespace|editorial|simple,product docs|portfolios|editorial sites|agencies,0px,#111111,css
+brutalism,Neo Brutalism,raw bold,brutalism|bold|raw|neobrutal|thick|hard|playful|high contrast,creative agencies|indie products|bold brands,0px with hard offset shadow,#ffdd00,css
+neumorphism,Soft Neumorphism,soft surface,neumorphism|soft ui|soft|tactile|subtle depth|calm|minimal,wellness apps|simple settings screens|music players,20px,#6366f1,css
+bento-grid,Bento Grid,modular grid,bento|grid|modular|dashboard|overview|cards|product showcase|features,product overviews|dashboards|feature pages,20px,#3b82f6,css
+claymorphism,Claymorphism,soft 3d clay,clay|claymorphism|playful|kids|education|soft 3d|friendly|rounded,educational apps|children apps|friendly SaaS,32px,#f97316,css
+flat-design,Flat Design,flat color,flat|minimal|icons|simple|bright|modern|clean|color blocks,marketing sites|onboarding|utility apps,8px,#14b8a6,css
+editorial-serif,Editorial Serif,magazine,editorial|serif|magazine|journal|long-form|reading|publishing|news,blogs|publications|luxury brands|long-form content,4px,#b45309,css
+oled-dark,OLED True Dark,true black,oled|dark mode|true black|night|battery|dark|low light,mobile apps|media players|dev tools,12px,#22c55e,css
+aurora-gradient,Aurora Gradient,soft gradient,aurora|gradient|mesh|modern saas|creative|colorful|ai|soft glow,modern SaaS|creative agencies|AI landing pages,24px,#a855f7,css
+retro-futurism,Retro Futurism,synthwave,retro|futurism|synthwave|neon|gaming|80s|arcade|vaporwave,gaming|music|event pages,4px,#ec4899,css

@@ -1,0 +1,21 @@
+id,rule,keywords
+touch-target,Touch targets are at least 44 by 44 px,mobile|touch|button|tap|accessibility
+contrast,Body text contrast is at least 4.5 to 1 against its surface,contrast|text|accessibility|wcag
+focus-visible,Every interactive element keeps a visible focus ring,focus|keyboard|accessibility|a11y
+rtl-mirror,Mirror layout and navigation order in RTL but not media playback controls,rtl|layout|navigation|controls
+motion-budget,Keep decorative motion to at most three animated regions at once,motion|animation|performance|focus
+hover-not-only,Do not hide essential information behind hover alone,hover|mobile|touch|discoverability
+loading-state,Show a skeleton or progress indicator for any action over 300 ms,loading|feedback|performance
+error-message,Explain errors next to the field and say how to fix them,forms|errors|validation|feedback
+label-inputs,Every input has a visible label and not only placeholder text,forms|labels|accessibility
+heading-order,Use one h1 and ordered headings for structure,semantic|headings|seo|accessibility
+alt-text,Meaningful images get alt text and decorative images get empty alt,images|alt|accessibility
+reduced-motion-ux,Offer a motion-reduced variant and never convey meaning through motion alone,motion|accessibility|reduced
+font-size,Body text is at least 16 px with a line height of at least 1.5,typography|readability|mobile
+arabic-line-height,Arabic script needs slightly more line height than Latin,arabic|kurdish|typography|rtl|readability
+nav-count,Keep primary navigation to seven items or fewer,navigation|menu|information architecture
+cta-hierarchy,Use one primary call to action per section,cta|hierarchy|conversion|buttons
+dark-mode-elevation,In dark themes express elevation with lightness rather than heavy shadows,dark|elevation|surfaces|shadows
+empty-state,Empty states explain what the user can do next,empty|onboarding|feedback
+no-autoplay-audio,Do not autoplay audio or video,media|audio|autoplay|accessibility
+submit-feedback,Disable submit while a request runs and confirm success visibly,forms|submit|feedback|loading

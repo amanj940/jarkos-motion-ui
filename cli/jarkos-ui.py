@@ -63,7 +63,7 @@ def cmd_search(args):
 
 def cmd_generate(args):
     mod = load_search_module()
-    ds = mod.design_system(args.prompt, rtl=args.rtl, style_id=args.style)
+    ds = mod.design_system(args.prompt, rtl=args.rtl, style_id=args.style, stack_id=args.stack)
     os.makedirs(args.out, exist_ok=True)
     with open(os.path.join(args.out, "MASTER.md"), "w", encoding="utf-8") as f:
         f.write(mod.render_master(ds))
@@ -188,7 +188,7 @@ def main():
 
     p_search = sub.add_parser("search", help="BM25 search over the design-intelligence data")
     p_search.add_argument("query", help='e.g. "radar dashboard" or "arabic rtl layout"')
-    p_search.add_argument("--domain", choices=["styles", "palettes", "typography", "motion", "rtl", "rules", "anti_patterns"])
+    p_search.add_argument("--domain", choices=["styles", "palettes", "typography", "motion", "rtl", "rules", "anti_patterns", "stacks", "charts", "ux", "reasoning"])
     p_search.add_argument("-n", type=int, default=3)
     p_search.add_argument("--json", action="store_true")
     p_search.set_defaults(func=cmd_search)
@@ -202,7 +202,8 @@ def main():
     p_gen = sub.add_parser("generate", help="Generate MASTER.md and tokens.css for a design brief")
     p_gen.add_argument("prompt", help='Design brief, e.g. "AI SaaS dashboard"')
     p_gen.add_argument("--rtl", action="store_true", help="Target Arabic/Kurdish RTL layout")
-    p_gen.add_argument("--style", help="Force a theme id instead of auto-selecting")
+    p_gen.add_argument("--style", help="Force a style id instead of auto-selecting")
+    p_gen.add_argument("--stack", help="Add stack guidance: html-tailwind, react, nextjs, vue, svelte, three-js, flutter, shadcn-ui")
     p_gen.add_argument("--out", default="design-system", help="Output directory")
     p_gen.set_defaults(func=cmd_generate)
 

@@ -1,0 +1,9 @@
+id,name,keywords,guidance,avoid
+html-tailwind,HTML and Tailwind,html|tailwind|static|landing|vanilla|css|plain,Use a pinned Tailwind build or CDN; load the canvas engine as a plain script with defer,Do not mix Tailwind preflight resets with theme background rules without testing
+react,React,react|component|jsx|hooks|spa|vite,Create the canvas in a component effect and cancel requestAnimationFrame in the cleanup; pass the theme as a prop,Do not create the canvas during render; StrictMode double mounts can leak animation loops
+nextjs,Next.js,next|nextjs|app router|ssr|seo|vercel|server,Load the engine in a client component with dynamic import and ssr disabled; set data-jk-theme on html on the server,Do not touch window or document during server render
+vue,Vue,vue|nuxt|composition|component,Initialize in onMounted and stop the engine in onUnmounted; hold the canvas in a template ref,Do not query the canvas before the component mounts
+svelte,Svelte,svelte|sveltekit|store,Initialize in onMount and return a cleanup that stops the engine,Do not read document at module top level
+three-js,Three.js,three|webgl|3d|scene|scene graph,Keep WebGL scenes and the 2D canvas engine on separate elements; cap pixel ratio at 2,Do not draw a WebGL scene and the 2D canvas on the same element
+flutter,Flutter,flutter|dart|mobile|ios|android,Paint motion with CustomPainter and respect MediaQuery disableAnimations,Do not copy CSS box shadows literally; use BoxShadow with explicit offsets
+shadcn-ui,shadcn/ui,shadcn|radix|tailwind|components|ui kit,Map component tokens to CSS variables and align them with the palette tokens,Do not remove focus rings from primitives
